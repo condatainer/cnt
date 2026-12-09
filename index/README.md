@@ -15,8 +15,7 @@ The hash lets a client tell whether an added copy is current without downloading
 To see what a change produces:
 
 ```bash
-python3 scripts/generate_recipe_index.py
-python3 scripts/generate_helper_index.py
+condatainer source index .
 ```
 
 Then drop the result before committing. The recipes are the source of truth; the

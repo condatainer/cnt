@@ -18,11 +18,19 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Validate recipes
-        run: python3 scripts/validate_recipes.py
+      - uses: ./.github/actions/setup-condatainer
+
+      - name: Lint the notation
+        run: condatainer source lint .
 
       - name: Check header formatting
-        run: python3 scripts/format_headers.py --check
+        run: condatainer source format --check .
+
+      - name: Check the update lines
+        run: condatainer source update --check .
+
+      - name: Check the site rules
+        run: python3 scripts/validate_recipes.py
 
       - name: Reject a hand-edited index
         run: |

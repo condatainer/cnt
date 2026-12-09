@@ -5,8 +5,8 @@
 #MEM: 16G
 #TIME: 12:00:00
 
-#PARAM: TOKEN=? --token,-a "Connection token (auto-generated if empty)"
-#PARAM: CODE_DIR=? --code-dir,-d "Directory for the VS Code CLI and server (default: $SCRATCH/.vscode, else ~/.vscode)"
+#PARAM: token    export=TOKEN optional=true desc='Connection token (auto-generated if empty)'
+#PARAM: code_dir export=CODE_DIR optional=true desc='Directory for the VS Code CLI and server (default: $SCRATCH/.vscode, else ~/.vscode)'
 
 TOKEN="${TOKEN:-$(openssl rand -hex 8 2>/dev/null || echo "$(date +%s)$RANDOM")}"
 

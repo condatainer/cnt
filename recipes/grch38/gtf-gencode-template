@@ -1,18 +1,17 @@
 #!/usr/bin/env bash
-#DESC:GENCODE {gencode_version} GRCh38 comprehensive primary-assembly annotation GTF
-#URL:https://www.gencodegenes.org/human/
-#ARCH:noarch
-#TARGET:grch38/gtf/gencode/{gencode_version}
+#DESC: GENCODE {{gencode_version}} GRCh38 comprehensive primary-assembly annotation GTF
+#URL: https://www.gencodegenes.org/human/
+#TARGET: grch38/gtf/gencode/{{gencode_version}}
 
-#PH:gencode_version:22-50
+#PH: gencode_version sort=down values=50-22
 
-#AUTOUPDATE:gencode_version:listing https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/ regex=release_(\d+)/ min=22 verify=head
+#INPUT: gtf arch=noarch url=https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_{{gencode_version}}/gencode.v{{gencode_version}}.primary_assembly.annotation.gtf.gz
 
-#SOURCE:gtf https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_{gencode_version}/gencode.v{gencode_version}.primary_assembly.annotation.gtf.gz
+#ENV: ANNOTATION_GTF value={prefix}/gencode.v{{gencode_version}}.primary_assembly.annotation.gtf desc='GENCODE {{gencode_version}} GRCh38 comprehensive primary-assembly annotation GTF'
 
-#ENV:ANNOTATION_GTF={prefix}/gencode.v{gencode_version}.primary_assembly.annotation.gtf   ## GENCODE {gencode_version} GRCh38 comprehensive primary-assembly annotation GTF
+#AUTOUPDATE: ph.gencode_version source=listing query=https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/ regex=release_(\d+)/ min=22
 
 cd "$CNT_BUILD_PREFIX"
 
 echo "Decompressing the annotation" >&2
-pigz -dc -p "${NCPU:-4}" "$CNT_BUILD_SRC_gtf" > "gencode.v{gencode_version}.primary_assembly.annotation.gtf"
+pigz -dc -p "${NCPU:-4}" "$CNT_BUILD_INPUT_gtf" > "gencode.v{{gencode_version}}.primary_assembly.annotation.gtf"

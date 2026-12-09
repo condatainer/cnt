@@ -33,9 +33,9 @@ on:
         required: false
         default: ''
       condatainer_version:
-        description: 'Released condatainer version to build with'
+        description: 'Released condatainer version to build with; empty reads .github/condatainer-version'
         required: false
-        default: '0.1.0'
+        default: ''
       push:
         description: 'Push each image as it is built; uncheck for a test build that keeps the images as artifacts for a day'
         type: boolean
@@ -49,9 +49,6 @@ permissions: {}
 concurrency:
   group: build-os
   cancel-in-progress: false
-
-env:
-  CONDATAINER_VERSION: ${{ inputs.condatainer_version || '0.1.0' }}
 
 jobs:
   plan:
@@ -72,12 +69,9 @@ jobs:
         with:
           fetch-depth: ${{ github.event_name == 'push' && '0' || '1' }}
 
-      - name: Install condatainer
-        run: |
-          curl -fsSL https://install.condatainer.org \
-            | bash -s -- -p "$RUNNER_TEMP/cnt-root" -v "$CONDATAINER_VERSION" --download-only -y
-          echo "$RUNNER_TEMP/cnt-root/bin" >> "$GITHUB_PATH"
-          echo "CNT_ROOT=$RUNNER_TEMP/cnt-root" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-condatainer
+        with:
+          version: ${{ inputs.condatainer_version }}
 
       - name: Set up condatainer
         run: |
@@ -150,12 +144,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install condatainer
-        run: |
-          curl -fsSL https://install.condatainer.org \
-            | bash -s -- -p "$RUNNER_TEMP/cnt-root" -v "$CONDATAINER_VERSION" --download-only -y
-          echo "$RUNNER_TEMP/cnt-root/bin" >> "$GITHUB_PATH"
-          echo "CNT_ROOT=$RUNNER_TEMP/cnt-root" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-condatainer
+        with:
+          version: ${{ inputs.condatainer_version }}
 
       # A .def build runs the downloaded apptainer with --fakeroot, which needs
       # unprivileged user namespaces. Ubuntu 24.04 restricts them by default.
@@ -233,12 +224,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install condatainer
-        run: |
-          curl -fsSL https://install.condatainer.org \
-            | bash -s -- -p "$RUNNER_TEMP/cnt-root" -v "$CONDATAINER_VERSION" --download-only -y
-          echo "$RUNNER_TEMP/cnt-root/bin" >> "$GITHUB_PATH"
-          echo "CNT_ROOT=$RUNNER_TEMP/cnt-root" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-condatainer
+        with:
+          version: ${{ inputs.condatainer_version }}
 
       - name: Check the registry
         env:

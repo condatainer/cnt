@@ -7,13 +7,13 @@
 
 #DEP: code-server
 
-#PARAM: PASSWORD=? --password "Password for authentication (empty for no auth)"
+#PARAM: password export=PASSWORD optional=true desc='Password for authentication (empty for no auth)'
 
 condatainer _helper message \
     "code-server cannot use Microsoft proprietary extensions such as Pylance or Copilot. Use vscode-server if you need them."
 
 if [ -n "${PASSWORD:-}" ]; then
-    condatainer _helper message "Password: ${PASSWORD}"
+    condatainer _helper message "Password: \`${PASSWORD}\`"
     export PASSWORD
     AUTH_OPTS="--auth password"
 else

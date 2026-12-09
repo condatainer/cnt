@@ -9,12 +9,12 @@
 #DEP: xfce4
 #DEP: turbovnc
 #DEP: cnt-vnc-viewer
-#DEP: igv/{CONDA_IGV}
+#SLOT: igv desc='IGV version' \
+#      default=igv/2.19.9 sort=down choices=igv/2.19.9,igv/2.19.8,igv/2.19.7,igv/2.19.6,igv/2.19.4,igv/2.19.3,igv/2.19.2,igv/2.19.1,igv/2.17.4,igv/2.17.3,igv/2.16.2,igv/2.13.2,igv/2.13.1,igv/2.13.0,igv/2.12.3,igv/2.12.2,igv/2.12.1,igv/2.12.0,igv/2.11.9,igv/2.11.7,igv/2.11.6,igv/2.11.5,igv/2.11.4,igv/2.11.3,igv/2.11.2,igv/2.11.1,igv/2.11.0,igv/2.10.3,igv/2.10.2,igv/2.10.0,igv/2.9.5,igv/2.9.4,igv/2.9.3,igv/2.9.2,igv/2.9.1,igv/2.9.0,igv/2.8.13,igv/2.8.12,igv/2.8.11,igv/2.8.10,igv/2.8.9,igv/2.8.8,igv/2.8.6,igv/2.8.5,igv/2.8.4,igv/2.8.3,igv/2.8.2,igv/2.8.1,igv/2.8.0,igv/2.5.2,igv/2.4.17,igv/2.4.16,igv/2.4.9,igv/2.4.6,igv/2.3.98
+
 #BIND: $CNT_HELPER_STATE_DIR/vnc:$HOME/.vnc
 
-#PARAM: CONDA_IGV=? --igv "IGV version"
-#VALUE: CONDA_IGV=2.19.9,2.19.8,2.19.7,2.19.6,2.19.4,2.19.3,2.19.2,2.19.1,2.17.4,2.17.3,2.16.2,2.13.2,2.13.1,2.13.0,2.12.3,2.12.2,2.12.1,2.12.0,2.11.9,2.11.7,2.11.6,2.11.5,2.11.4,2.11.3,2.11.2,2.11.1,2.11.0,2.10.3,2.10.2,2.10.0,2.9.5,2.9.4,2.9.3,2.9.2,2.9.1,2.9.0,2.8.13,2.8.12,2.8.11,2.8.10,2.8.9,2.8.8,2.8.6,2.8.5,2.8.4,2.8.3,2.8.2,2.8.1,2.8.0,2.5.2,2.4.17,2.4.16,2.4.9,2.4.6,2.3.98
-#AUTOUPDATE:CONDA_IGV:conda bioconda::igv regex=@version min=2.0.0
+#AUTOUPDATE: slot.igv source=conda query=bioconda::igv regex=@version min=2.0.0 update_default=true
 
 # Check if 127.0.0.1:$1 is accepting TCP connections. Uses bash's /dev/tcp
 # redirection instead of `nc` — these images don't install netcat.
@@ -71,9 +71,6 @@ Exec=igv
 Terminal=false
 Categories=Science;Biology;
 EOF
-
-# TurboVNC is an Ubuntu overlay, which puts nothing on PATH.
-export PATH="/opt/TurboVNC/bin:$PATH"
 
 # Two secrets: the VNC password, of which only the first 8 characters count, and
 # the viewer's token, which gates its video and audio streams.

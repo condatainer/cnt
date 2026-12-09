@@ -35,12 +35,18 @@ jobs:
         with:
           python-version: '3.x'
 
+      - uses: ./.github/actions/setup-condatainer
+
+      # Exits non-zero only when every line fails, so one unreachable host does
+      # not discard the other updates. Without --strict, a failed line and a
+      # listed version that its source dropped are reported, and the others are
+      # kept.
       - name: Update from upstreams
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail   # without it, tee's exit status hides a failed run
-          python3 scripts/autoupdate.py ${{ inputs.dry_run && '--dry-run' || '' }} \
+          condatainer source update ${{ inputs.dry_run && '--dry-run' || '' }} . \
             2>&1 | tee /tmp/report.txt
 
       # Every script in scripts/autoupdate/ rewrites one generated file. An
@@ -62,13 +68,12 @@ jobs:
 
       - name: Validate
         run: |
+          condatainer source lint .
+          condatainer source format --check .
           python3 scripts/validate_recipes.py
-          python3 scripts/format_headers.py --check
 
       - name: Regenerate the index
-        run: |
-          python3 scripts/generate_recipe_index.py
-          python3 scripts/generate_helper_index.py
+        run: condatainer source index .
 
       - name: Commit
         if: ${{ !inputs.dry_run }}
@@ -110,13 +115,13 @@ jobs:
             echo '```'
             # [SKIP] is most of the output once there are many headers, and
             # says only that nothing happened.
-            grep -E '^\[(UPDATED|FAIL)\]|headers,' /tmp/report.txt || echo "(no report)"
+            grep -E '^\[(UPDATED|FAIL)\]|^[^ ]+: #AUTOUPDATE: |^[^ ]+: (error|warning): |^(Updated|Would update) ' /tmp/report.txt || echo "(no report)"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # The run exits non-zero only when *every* header fails, so that one
+      # The run exits non-zero only when *every* line fails, so that one
       # unreachable host does not discard the other results. The cost is that a
-      # single broken header is a green check nobody is told about, and that
+      # single broken line is a green check nobody is told about, and that
       # recipe quietly stops updating. These two steps are what carries a
       # failure out of the log: annotations for someone already looking at the
       # repo, an issue for someone who is not.
@@ -127,7 +132,9 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           JOB_STATUS: ${{ job.status }}
         run: |
-          failures=$(grep '^\[FAIL\]' /tmp/report.txt 2>/dev/null || true)
+          # [FAIL] is a generated file that did not update. "file:line: error:"
+          # is an update line that failed.
+          failures=$(grep -E '^\[FAIL\]|^[^ ]+: error: ' /tmp/report.txt 2>/dev/null || true)
 
           while IFS= read -r line; do
             [ -n "$line" ] && echo "::error::${line#'[FAIL] '}"
@@ -146,7 +153,7 @@ jobs:
             --jq '.[0] // empty | "\(.number) \(.state)"') || true
 
           if [ -z "$failures" ]; then
-            # A run that broke before reporting has no [FAIL] lines either.
+            # A run that broke before reporting has no failure lines either.
             if [ "$state" = "OPEN" ] && [ "$JOB_STATUS" = "success" ]; then
               gh issue close "$number" \
                 --comment "Every source succeeded in [this run]($RUN_URL)."

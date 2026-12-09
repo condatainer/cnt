@@ -11,8 +11,8 @@ module `cellranger/9.0.1`. A `.def` builds a container; anything else is a shell
 recipe. Do not add a recipe whose `#TARGET:` collides with an existing module.
 
 **A template is named `<name>-template`, and only a template is.** `recipes/code-server-template`
-builds `code-server/{version}`, and `code-server` alone resolves to its newest version.
-`recipes/grch38/gtf-gencode-template` builds `grch38/gtf/gencode/{gencode_version}`.
+builds `code-server/{{version}}`, and `code-server` alone resolves to its newest version.
+`recipes/grch38/gtf-gencode-template` builds `grch38/gtf/gencode/{{gencode_version}}`.
 
 **A module name is at most 103 characters as a tag.** Each `/` counts as `--`, and
 a template counts the longest value of each placeholder. The registry holds the
@@ -27,7 +27,7 @@ ones the base image ships: the shell and core utilities, `tar`, `gzip`, `pigz`,
 **A recipe that only downloads declares no resource headers** (`#NCPU:`,
 `#MEM:`, `#TIME:`, `#GPU:`). They send the build to a scheduler job on a compute
 node, which often has no route to the internet. A recipe that only fetches its
-`#SOURCE:` files and unpacks them needs none.
+`#INPUT:` files and unpacks them needs none.
 
 **Every `#PH:` must appear in the `#TARGET:`.** A placeholder that changes what
 is built without changing the module path makes two different images claim
@@ -37,12 +37,17 @@ one name.
 conflicts with it on every pull request. `index/README.md` is the one file in
 there that is hand-written, and CI exempts it.
 
-**Validate before pushing:**
+**Validate before pushing** with `condatainer source`, from the root of this
+repository:
 
 ```bash
+condatainer source lint .
+condatainer source format --check .
+condatainer source update --check .
 python3 scripts/validate_recipes.py
-python3 scripts/format_headers.py --check
 ```
 
-If the second command lists files, run it again without `--check` to reorder
-their headers.
+`source lint` checks the notation, `source format --check` the header layout,
+and `source update --check` the `#AUTOUPDATE:` lines, without a network.
+`validate_recipes.py` holds this site's own rules. If the second command lists
+files, run it again without `--check` to lay out their headers.

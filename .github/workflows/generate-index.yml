@@ -26,20 +26,20 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Validate recipes
+      - uses: ./.github/actions/setup-condatainer
+
+      - name: Check the site rules
         run: python3 scripts/validate_recipes.py
 
       - name: Generate indexes
-        run: |
-          python3 scripts/generate_recipe_index.py
-          python3 scripts/generate_helper_index.py
+        run: condatainer source index .
 
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # The generators rewrite a .json and its .gz together, and only when
+          # source index rewrites a .json and its .gz together, and only when
           # the content changed, so staging the directory is enough.
           git add index
 

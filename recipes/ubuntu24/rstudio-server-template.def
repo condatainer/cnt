@@ -1,16 +1,19 @@
-#DESC:RStudio Server {version} on Ubuntu 24.04
-#URL:https://posit.co/products/open-source/rstudio-server/
-#TARGET:ubuntu24/rstudio-server/{version}
+#DESC: RStudio Server {{version}} on Ubuntu 24.04
+#URL: https://posit.co/products/open-source/rstudio-server/
+#TARGET: ubuntu24/rstudio-server/{{version}}
 
-#PH:version:2026.11.1-204,2026.11.0-203,2026.10.1-239,2026.10.0-233,2026.09.0-174,2026.06.0-242
+#PH: version sort=down values=2026.11.1-204,2026.11.0-203,2026.10.1-239,2026.10.0-233,2026.09.0-174,2026.06.0-242
 
-#AUTOUPDATE:version:json https://www.rstudio.com/wp-content/downloads.json path=rstudio.open_source.stable.server.installer.noble.url regex=rstudio-server-(\d+\.\d+\.\d+-\d+)- verify=head mode=latest
+#INPUT: deb arch=amd64 url=https://download2.rstudio.org/server/jammy/amd64/rstudio-server-{{version}}-amd64.deb
+#INPUT: deb arch=arm64 url=https://s3.amazonaws.com/rstudio-ide-build/server/jammy/arm64/rstudio-server-{{version}}-arm64.deb
+
+#AUTOUPDATE: ph.version source=json query=https://www.rstudio.com/wp-content/downloads.json path=rstudio.open_source.stable.server.installer.noble.url regex=rstudio-server-(\d+\.\d+\.\d+-\d+)- mode=latest
 
 Bootstrap: docker
 From: ubuntu:24.04
 
 %labels
-    Description "Ubuntu24 with RStudio Server {version}"
+    Description "Ubuntu24 with RStudio Server {{version}}"
 
 %environment
     export LC_ALL=C.UTF-8
@@ -27,16 +30,8 @@ From: ubuntu:24.04
     # A root-mapped build has one uid, so apt cannot drop to its _apt user.
     echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99-no-sandbox
 
-    apt-get -y update && apt-get -y install curl
-
     # RStudio Server. arm64 stable builds are published to S3, not download2.
-    case "$(uname -m)" in
-        x86_64) url="https://download2.rstudio.org/server/jammy/amd64/rstudio-server-{version}-amd64.deb" ;;
-        aarch64) url="https://s3.amazonaws.com/rstudio-ide-build/server/jammy/arm64/rstudio-server-{version}-arm64.deb" ;;
-        *) echo "ERROR: Unsupported architecture: $(uname -m)"; exit 1 ;;
-    esac
-    curl -fsSL -o rstudio.deb "$url"
-    apt-get install -y ./rstudio.deb && rm rstudio.deb
+    apt-get -y update && apt-get -y install "$CNT_BUILD_INPUT_deb"
 
     apt-get clean && rm -rf /var/lib/apt/lists/*
     rm -f /etc/apt/apt.conf.d/99-no-sandbox

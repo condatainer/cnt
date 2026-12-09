@@ -6,11 +6,10 @@
 #TIME: 12:00:00
 #SINGLETON: true
 
-#PARAM: AUTH=github --auth,-a "Authentication provider"
-#VALUE: AUTH=github | microsoft
-
-#PARAM: MACHINE_NAME=? --name,-n "Tunnel name (auto-set on first run, saved to config)"
-#PARAM: CODE_DIR=? --code-dir,-d "Directory for the VS Code CLI and server (default: $SCRATCH/.vscode, else ~/.vscode)"
+#PARAM: auth         export=AUTH desc='Authentication provider' \
+#       default=github values=github,microsoft
+#PARAM: machine_name export=MACHINE_NAME optional=true desc='Tunnel name (auto-set on first run, saved to config)'
+#PARAM: code_dir     export=CODE_DIR optional=true desc='Directory for the VS Code CLI and server (default: $SCRATCH/.vscode, else ~/.vscode)'
 
 # MACHINE_NAME is injected by the Go wrapper from saved config.
 # On first run it is empty: compute from user+domain, save for all future runs.
@@ -19,7 +18,7 @@ if [ -z "${MACHINE_NAME:-}" ]; then
     case "$_h" in *.*) _h="${_h#*.}" ;; esac  # node.netname.domain → netname.domain
     MACHINE_NAME="$(whoami)-$(printf '%s' "$_h" | tr '.' '-')"
     MACHINE_NAME="${MACHINE_NAME:0:20}"
-    condatainer helper "$CNT_HELPER_NAME" config set MACHINE_NAME "$MACHINE_NAME"
+    condatainer _helper config-set param.machine_name "$MACHINE_NAME"
     condatainer _helper message "Tunnel name set to: $MACHINE_NAME"
 fi
 
@@ -73,7 +72,8 @@ if ! echo "$_show" | grep -qi "^logged in with provider ${AUTH:-github}"; then
         echo "$line"
         case "$line" in
             *github.com/login/device*|*microsoft.com/devicelogin*|*"To grant access"*|*"Enter code"*)
-                condatainer _helper message "$line" ;;
+                condatainer _helper message \
+                    "$(printf '%s\n' "$line" | sed -E 's/(use code )([A-Za-z0-9-]+)/\1`\2`/')" ;;
         esac
     done
 fi

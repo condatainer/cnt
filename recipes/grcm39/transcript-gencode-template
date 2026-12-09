@@ -1,18 +1,17 @@
 #!/usr/bin/env bash
-#DESC:GENCODE M{gencode_version} GRCm39 transcript sequences FASTA
-#URL:https://www.gencodegenes.org/mouse/
-#ARCH:noarch
-#TARGET:grcm39/transcript/gencode/M{gencode_version}
+#DESC: GENCODE M{{gencode_version}} GRCm39 transcript sequences FASTA
+#URL: https://www.gencodegenes.org/mouse/
+#TARGET: grcm39/transcript/gencode/M{{gencode_version}}
 
-#PH:gencode_version:26-39
+#PH: gencode_version sort=down values=39-26
 
-#AUTOUPDATE:gencode_version:listing https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/ regex=release_M(\d+)/ min=26 verify=head
+#INPUT: transcripts arch=noarch url=https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M{{gencode_version}}/gencode.vM{{gencode_version}}.transcripts.fa.gz
 
-#SOURCE:transcripts https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M{gencode_version}/gencode.vM{gencode_version}.transcripts.fa.gz
+#ENV: TRANSCRIPT_FASTA value={prefix}/gencode.vM{{gencode_version}}.transcripts.fa desc='GENCODE M{{gencode_version}} GRCm39 transcript sequences FASTA'
 
-#ENV:TRANSCRIPT_FASTA={prefix}/gencode.vM{gencode_version}.transcripts.fa   ## GENCODE M{gencode_version} GRCm39 transcript sequences FASTA
+#AUTOUPDATE: ph.gencode_version source=listing query=https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/ regex=release_M(\d+)/ min=26
 
 cd "$CNT_BUILD_PREFIX"
 
 echo "Decompressing the transcripts" >&2
-pigz -dc -p "${NCPU:-4}" "$CNT_BUILD_SRC_transcripts" > "gencode.vM{gencode_version}.transcripts.fa"
+pigz -dc -p "${NCPU:-4}" "$CNT_BUILD_INPUT_transcripts" > "gencode.vM{{gencode_version}}.transcripts.fa"

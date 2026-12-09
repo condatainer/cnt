@@ -1,0 +1,24 @@
+name: Set up condatainer
+description: >
+  Installs the condatainer release that .github/condatainer-version names, or
+  the release of the version input, puts it on PATH, and sets CONDATAINER_VERSION to it.
+
+inputs:
+  version:
+    description: 'Released condatainer version; empty reads .github/condatainer-version'
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        [ -n "$VERSION" ] || VERSION=$(tr -d '[:space:]' < "$GITHUB_WORKSPACE/.github/condatainer-version")
+        curl -fsSL https://install.condatainer.org \
+          | bash -s -- -p "$RUNNER_TEMP/cnt-root" -v "$VERSION" --download-only -y
+        echo "$RUNNER_TEMP/cnt-root/bin" >> "$GITHUB_PATH"
+        echo "CNT_ROOT=$RUNNER_TEMP/cnt-root" >> "$GITHUB_ENV"
+        echo "CONDATAINER_VERSION=$VERSION" >> "$GITHUB_ENV"

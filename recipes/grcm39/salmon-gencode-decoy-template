@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
-#DESC:Salmon {salmon_version} decoy-aware index for GENCODE M{gencode_version} GRCm39 (k-mer {kmer_length})
-#URL:https://combine-lab.github.io/salmon/
-#TARGET:grcm39/salmon/{salmon_version}/gencodeM{gencode_version}-decoy-k{kmer_length}
+#DESC: Salmon {{salmon_version}} decoy-aware index for GENCODE M{{gencode_version}} GRCm39 (k-mer {{kmer_length}})
+#URL: https://combine-lab.github.io/salmon/
+#TARGET: grcm39/salmon/{{salmon_version}}/gencodeM{{gencode_version}}-decoy-k{{kmer_length}}
 
-#PH:salmon_version:2.12.0,2.11.0,2.10.0,2.9.1,2.9.0,2.8.0,2.7.0,2.6.0,2.5.1,2.5.0,2.4.1,2.4.0,2.3.4,2.3.3,2.3.2,2.3.1,2.3.0,2.2.1,2.1.2,2.1.1,2.1.0,2.0.1,2.0.0,1.12.1,1.12.0,1.11.4,1.10.3,1.10.2,1.10.1,1.10.0,1.9.0
-#PH:gencode_version:26-39
-#PH:kmer_length:31,*
+#PH: salmon_version  sort=down values=2.12.0,2.11.0,2.10.0,2.9.1,2.9.0,2.8.0,2.7.0,2.6.0,2.5.1,2.5.0,2.4.1,2.4.0,2.3.4,2.3.3,2.3.2,2.3.1,2.3.0,2.2.1,2.1.2,2.1.1,2.1.0,2.0.1,2.0.0,1.12.1,1.12.0,1.11.4,1.10.3,1.10.2,1.10.1,1.10.0,1.9.0
+#PH: gencode_version sort=down values=39-26
+#PH: kmer_length     values=31,*
 
-#AUTOUPDATE:salmon_version:conda bioconda::salmon min=1.9.0
-#AUTOUPDATE:gencode_version:dep from=grcm39/transcript/gencode regex=^M(\d+)$
+#DEP: salmon/{{salmon_version}}
+#DEP: grcm39/genome/gencode
+#DEP: grcm39/transcript/gencode/M{{gencode_version}}
 
-#DEP:salmon/{salmon_version}
-#DEP:grcm39/genome/gencode
-#DEP:grcm39/transcript/gencode/M{gencode_version}
-
-#ENV:SALMON_INDEX_DIR={prefix}   ## Salmon {salmon_version} decoy-aware index for GENCODE M{gencode_version} GRCm39 (k-mer {kmer_length})
+#ENV: SALMON_INDEX_DIR value={prefix} desc='Salmon {{salmon_version}} decoy-aware index for GENCODE M{{gencode_version}} GRCm39 (k-mer {{kmer_length}})'
 
 #NCPU: 16
 #MEM: 24G
 #TIME: 2:00:00
+
+#AUTOUPDATE: ph.salmon_version  source=conda query=bioconda::salmon min=1.9.0
+#AUTOUPDATE: ph.gencode_version source=dep
 
 cd "$CNT_BUILD_TMPDIR"
 
@@ -31,6 +31,6 @@ salmon index \
     -p "$NCPU" \
     -t gentrome.fa \
     -d decoys.txt \
-    -k {kmer_length} \
+    -k {{kmer_length}} \
     -i "$CNT_BUILD_PREFIX" \
     --gencode

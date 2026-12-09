@@ -8,8 +8,9 @@
 #DEP: base
 #DEP: xfce4
 #DEP: turbovnc
-#DEP: virtualgl
+#DEP: virtualgl optional=true
 #DEP: cnt-vnc-viewer
+
 #BIND: $CNT_HELPER_STATE_DIR/vnc:$HOME/.vnc
 
 # Check if 127.0.0.1:$1 is accepting TCP connections. Uses bash's /dev/tcp
@@ -54,9 +55,6 @@ cp -r /usr/share/glib-2.0/schemas/* "$SCHEMA_DIR/" 2>/dev/null || true
 glib-compile-schemas "$SCHEMA_DIR" 2>/dev/null || true
 export XDG_DATA_DIRS="$CNT_HELPER_TMPDIR/share:/usr/local/share:/usr/share"
 xdg-user-dirs-update 2>/dev/null || true
-
-# put TurboVNC and VirtualGL on PATH.
-export PATH="/opt/TurboVNC/bin:/opt/VirtualGL/bin:$PATH"
 
 # With a GPU in the job, vglrun renders on it through EGL without -d.
 [ -e /dev/nvidiactl ] && export VGL_DISPLAY=egl
