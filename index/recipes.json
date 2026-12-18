@@ -215,7 +215,7 @@
       "description": "TurboVNC {{version}} on Ubuntu 24.04",
       "path": "recipes/ubuntu24/turbovnc-template.def",
       "ph": {
-        "version": [{"values": ["3.3.2", "3.3.1", "3.3", "3.2.1", "3.2", "3.1.4", "3.1.3", "3.1.2", "3.1.1", "3.1"]}]
+        "version": [{"values": ["3.3.3", "3.3.2", "3.3.1", "3.3", "3.2.1", "3.2", "3.1.4", "3.1.3", "3.1.2", "3.1.1", "3.1"]}]
       },
       "target_template": "ubuntu24/turbovnc/{{version}}",
       "url": "https://turbovnc.org"
