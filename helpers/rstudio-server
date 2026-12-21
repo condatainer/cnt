@@ -1,5 +1,6 @@
 #!/bin/bash
 #DESC: RStudio Server (with R from base image)
+#URL_MODE: strip
 
 #NCPU: 4
 #MEM: 16G
@@ -14,8 +15,6 @@
 #ENV_REQUIRED:
 
 #PARAM: password export=PASSWORD optional=true desc='Password for authentication (empty for no auth)'
-
-#URL_MODE: strip
 
 #AUTOUPDATE: slot.r source=docker query=posit/r-base filter=jammy-amd64,noble-amd64,resolute-amd64 regex=^(\d+\.\d+\.\d+)-(?:jammy|noble|resolute)-amd64$ min=4.0.0
 

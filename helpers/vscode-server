@@ -1,5 +1,6 @@
 #!/bin/bash
 #DESC: VS Code Server
+#URL_MODE: base
 
 #NCPU: 4
 #MEM: 16G
@@ -7,8 +8,6 @@
 
 #PARAM: token    export=TOKEN optional=true desc='Connection token (auto-generated if empty)'
 #PARAM: code_dir export=CODE_DIR optional=true desc='Directory for the VS Code CLI and server (default: $SCRATCH/.vscode, else ~/.vscode)'
-
-#URL_MODE: base
 
 TOKEN="${TOKEN:-$(openssl rand -hex 8 2>/dev/null || echo "$(date +%s)$RANDOM")}"
 

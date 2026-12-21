@@ -1,5 +1,6 @@
 #!/bin/bash
 #DESC: XFCE4 desktop (TurboVNC, browser client with audio)
+#URL_MODE: strip
 
 #NCPU: 3
 #MEM: 12G
@@ -12,8 +13,6 @@
 #DEP: cnt-vnc-viewer min=0.1.1
 
 #BIND: $CNT_HELPER_STATE_DIR/vnc:$HOME/.vnc
-
-#URL_MODE: strip
 
 # Check if 127.0.0.1:$1 is accepting TCP connections. Uses bash's /dev/tcp
 # redirection instead of `nc` — these images don't install netcat.

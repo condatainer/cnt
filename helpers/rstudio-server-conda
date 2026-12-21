@@ -1,5 +1,6 @@
 #!/bin/bash
 #DESC: RStudio Server (with Conda R)
+#URL_MODE: strip
 
 #NCPU: 4
 #MEM: 16G
@@ -11,8 +12,6 @@
 #ENV_PACKAGE: r-base pin=true prompt='R version'
 
 #PARAM: password export=PASSWORD optional=true desc='Password for authentication (empty for no auth)'
-
-#URL_MODE: strip
 
 # All per-instance runtime files live under $CNT_HELPER_STATE_DIR (per-job-id, NFS-visible).
 mkdir -p "$CNT_HELPER_STATE_DIR"

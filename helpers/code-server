@@ -1,5 +1,6 @@
 #!/bin/bash
 #DESC: code-server (open-source VS Code, browser-based)
+#URL_MODE: strip
 
 #NCPU: 4
 #MEM: 16G
@@ -8,8 +9,6 @@
 #DEP: code-server
 
 #PARAM: password export=PASSWORD optional=true desc='Password for authentication (empty for no auth)'
-
-#URL_MODE: strip
 
 condatainer _helper message \
     "code-server cannot use Microsoft proprietary extensions such as Pylance or Copilot. Use vscode-server if you need them."
