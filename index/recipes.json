@@ -11,6 +11,25 @@
       "target_template": "cellranger/{{version}}",
       "url": "https://www.10xgenomics.com/support/software/cell-ranger/downloads/previous-versions"
     },
+    "claude-code-template": {
+      "arch": ["amd64", "arm64"],
+      "description": "Claude Code {{version}}, Anthropic's coding agent for the terminal",
+      "path": "recipes/claude-code-template",
+      "ph": {
+        "version": [{"values": ["2.1.354"]}]
+      },
+      "target_template": "claude-code/{{version}}",
+      "url": "https://github.com/anthropics/claude-code"
+    },
+    "cloudcli-template": {
+      "description": "CloudCLI {{version}}, web UI for Claude Code and Codex",
+      "path": "recipes/cloudcli-template",
+      "ph": {
+        "version": [{"values": ["1.37.14"]}]
+      },
+      "target_template": "cloudcli/{{version}}",
+      "url": "https://github.com/siteboon/claudecodeui"
+    },
     "cnt-vnc-viewer-template": {
       "arch": ["amd64", "arm64"],
       "description": "cnt-vnc-viewer {{version}}, a browser VNC client with audio and clipboard",
@@ -30,6 +49,26 @@
       },
       "target_template": "code-server/{{version}}",
       "url": "https://github.com/coder/code-server"
+    },
+    "codex-template": {
+      "arch": ["amd64", "arm64"],
+      "description": "Codex {{version}}, OpenAI's coding agent for the terminal",
+      "path": "recipes/codex-template",
+      "ph": {
+        "version": [{"values": ["0.179.0"]}]
+      },
+      "target_template": "codex/{{version}}",
+      "url": "https://github.com/openai/codex"
+    },
+    "cursor-agent-template": {
+      "arch": ["amd64", "arm64"],
+      "description": "Cursor Agent {{version}}, Cursor's coding agent for the terminal",
+      "path": "recipes/cursor-agent-template",
+      "ph": {
+        "version": [{"values": ["2026.12.15-99da7c2"]}]
+      },
+      "target_template": "cursor-agent/{{version}}",
+      "url": "https://cursor.com/cli"
     },
     "grch38/genome/gencode": {
       "arch": ["noarch"],
@@ -168,6 +207,16 @@
       },
       "target_template": "grcm39/transcript/gencode/M{{gencode_version}}",
       "url": "https://www.gencodegenes.org/mouse/"
+    },
+    "opencode-template": {
+      "arch": ["amd64", "arm64"],
+      "description": "opencode {{version}}, open-source coding agent for the terminal",
+      "path": "recipes/opencode-template",
+      "ph": {
+        "version": [{"values": ["1.19.6"]}]
+      },
+      "target_template": "opencode/{{version}}",
+      "url": "https://opencode.ai"
     },
     "orad/2.7.0": {
       "arch": ["amd64"],
