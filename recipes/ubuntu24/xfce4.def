@@ -28,31 +28,48 @@ From: ubuntu:24.04
     # XFCE4 and some useful tools
     # xfce4-terminal: terminal emulator
     # mousepad: text editor
+    # meld: compare and merge files and directories
     # xfce4-screenshooter: screenshot tool
     # ristretto: image viewer
     # xfce4-whiskermenu-plugin: start menu
     # vlc: media player
     # audacious: music player
     # drawing: simple drawing tool
+    # inkscape: vector graphics editor for SVG and PDF figures
     # thunar-archive-plugin, file-roller: create and extract archives from the file manager
     # atril: PDF viewer
     # xfce4-taskmanager: process and memory monitor
+    # gnuplot-x11: plotting tool with desktop windows
     apt-get -y install dbus-x11 pulseaudio ffmpeg xfce4 \
-        xfce4-terminal mousepad xfce4-screenshooter \
+        xfce4-terminal mousepad meld xfce4-screenshooter \
         ristretto xfce4-whiskermenu-plugin \
-        vlc audacious drawing \
+        vlc audacious drawing inkscape \
         thunar-archive-plugin file-roller \
-        atril xfce4-taskmanager
+        atril xfce4-taskmanager gnuplot-x11
 
     # xfce4-session recommends a screen locker, and a locked session cannot be
     # unlocked: the container has no password for the user.
     apt-get -y purge light-locker
 
+    # LibreOffice
+    # libreoffice: Writer, Calc, Impress, Draw, Math and Base, with Java for Base
+    # libreoffice-gtk3: GTK look and file dialogs in XFCE
+    apt-get -y install libreoffice libreoffice-gtk3
+
     # Fonts
     # fonts-noto-cjk: Chinese, Japanese and Korean
-    # fonts-liberation: Arial, Times New Roman and Courier New metrics
+    # fonts-noto-core: Noto Sans and Serif for Latin, Greek, Cyrillic and more
     # fonts-noto-color-emoji: emoji
-    apt-get -y install fonts-noto-cjk fonts-liberation fonts-noto-color-emoji
+    # fonts-liberation: Arial, Times New Roman and Courier New metrics
+    # fonts-crosextra-carlito, fonts-crosextra-caladea: Calibri and Cambria metrics
+    # fonts-open-sans, fonts-roboto, fonts-lato: common sans-serif families
+    # fonts-hack, fonts-inconsolata: monospace
+    # fonts-texgyre, fonts-lmodern, fonts-cmu, fonts-stix: LaTeX and math
+    apt-get -y install fonts-noto-cjk fonts-noto-core fonts-noto-color-emoji \
+        fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea \
+        fonts-open-sans fonts-roboto fonts-lato \
+        fonts-hack fonts-inconsolata \
+        fonts-texgyre fonts-lmodern fonts-cmu fonts-stix
 
     # FireFox
     apt-get -y install software-properties-common
