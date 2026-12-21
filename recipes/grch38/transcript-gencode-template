@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #DESC: GENCODE {{gencode_version}} GRCh38 transcript sequences FASTA
 #URL: https://www.gencodegenes.org/human/
 #TARGET: grch38/transcript/gencode/{{gencode_version}}

@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #DESC: GENCODE {{gencode_version}} GRCh38 comprehensive primary-assembly annotation GTF
 #URL: https://www.gencodegenes.org/human/
 #TARGET: grch38/gtf/gencode/{{gencode_version}}

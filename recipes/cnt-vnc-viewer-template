@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #DESC: cnt-vnc-viewer {{version}}, a browser VNC client with audio and clipboard
 #URL: https://github.com/condatainer/cnt-vnc-viewer
 #TARGET: cnt-vnc-viewer/{{version}}

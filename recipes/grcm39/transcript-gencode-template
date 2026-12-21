@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #DESC: GENCODE M{{gencode_version}} GRCm39 transcript sequences FASTA
 #URL: https://www.gencodegenes.org/mouse/
 #TARGET: grcm39/transcript/gencode/M{{gencode_version}}

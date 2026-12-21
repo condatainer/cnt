@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #DESC: STAR {{star_version}} index of GRCm39 with GENCODE M{{gencode_version}} annotation, read length {{read_length}}
 #URL: https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf
 #TARGET: grcm39/star/{{star_version}}/gencodeM{{gencode_version}}-{{read_length}}

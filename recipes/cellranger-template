@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #DESC: 10x Genomics Cell Ranger {{version}}, single-cell gene expression analysis
 #URL: https://www.10xgenomics.com/support/software/cell-ranger/downloads/previous-versions
 #TARGET: cellranger/{{version}}

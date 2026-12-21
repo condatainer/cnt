@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #DESC: GENCODE M{{gencode_version}} GRCm39 comprehensive primary-assembly annotation GTF
 #URL: https://www.gencodegenes.org/mouse/
 #TARGET: grcm39/gtf/gencode/M{{gencode_version}}

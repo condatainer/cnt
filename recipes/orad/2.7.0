@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #DESC: Illumina ORA decompressor 2.7.0, reads DRAGEN .ora FASTQ files
 #URL: https://support.illumina.com/sequencing/sequencing_software/DRAGENORA/software-downloads.html
 #TARGET: orad/2.7.0

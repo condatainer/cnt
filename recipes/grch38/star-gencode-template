@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #DESC: STAR {{star_version}} index of GRCh38 with GENCODE {{gencode_version}} annotation, read length {{read_length}}
 #URL: https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf
 #TARGET: grch38/star/{{star_version}}/gencode{{gencode_version}}-{{read_length}}

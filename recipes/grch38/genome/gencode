@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #DESC: GRCh38 primary-assembly genome FASTA with GENCODE sequence names
 #URL: https://www.gencodegenes.org/human/
 

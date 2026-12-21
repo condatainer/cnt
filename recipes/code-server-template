@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #DESC: code-server {{version}}, open-source VS Code in the browser
 #URL: https://github.com/coder/code-server
 #TARGET: code-server/{{version}}

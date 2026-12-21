@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 #DESC: Salmon {{salmon_version}} decoy-aware index for GENCODE M{{gencode_version}} GRCm39 (k-mer {{kmer_length}})
 #URL: https://combine-lab.github.io/salmon/
 #TARGET: grcm39/salmon/{{salmon_version}}/gencodeM{{gencode_version}}-decoy-k{{kmer_length}}
