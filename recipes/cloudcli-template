@@ -1,0 +1,16 @@
+#!/bin/bash
+#DESC: CloudCLI {{version}}, web UI for Claude Code and Codex
+#URL: https://github.com/siteboon/claudecodeui
+#TARGET: cloudcli/{{version}}
+
+#LICENSE: AGPL-3.0-or-later
+
+#PH: version sort=down values=1.37.14
+
+#AUTOUPDATE: ph.version source=npm query=@cloudcli-ai/cloudcli regex=@semver min=1.37.14
+
+# Node comes from Conda. The agent binaries are left out: claude-code and codex provide them.
+micromamba create -y -q -p "$CNT_BUILD_PREFIX" -c conda-forge nodejs
+export PATH="$CNT_BUILD_PREFIX/bin:$PATH"
+export npm_config_cache="$CNT_BUILD_TMPDIR/npm"
+npm install -g --prefix "$CNT_BUILD_PREFIX" --omit=optional @cloudcli-ai/cloudcli@{{version}}

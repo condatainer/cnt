@@ -1,0 +1,52 @@
+#!/bin/bash
+#DESC: CloudCLI (web UI for Claude Code and Codex)
+
+#NCPU: 2
+#MEM: 8G
+#TIME: 12:00:00
+#SINGLETON: true
+
+#DEP: cloudcli
+#DEP: claude-code  optional=true  ## not needed when the binary is on PATH
+#DEP: codex        optional=true
+#DEP: cursor-agent optional=true
+#DEP: opencode     optional=true
+
+# CloudCLI creates its database on the first run, so a missing file means no account.
+db="${DATABASE_PATH:-$HOME/.cloudcli/auth.db}"
+if [ ! -e "$db" ]; then
+    condatainer _helper message --level warn \
+        "CloudCLI has no login until the first visit. Create the account now."
+else
+    condatainer _helper message \
+        "If you cannot log in, stop this, delete the 'users' table in $db, then start it again."
+fi
+
+have_agent=
+for agent in claude codex cursor-agent opencode; do
+    command -v "$agent" >/dev/null 2>&1 && have_agent=1
+done
+if [ -z "$have_agent" ]; then
+    condatainer _helper message --level warn \
+        "No agent (claude, codex, cursor-agent or opencode) is on PATH. CloudCLI may have nothing to run."
+fi
+
+# CloudCLI reads its bind address, port and Claude binary from the environment.
+export HOST="${CNT_HELPER_BIND_ADDR:-127.0.0.1}"
+export SERVER_PORT="$CNT_HELPER_PORT"
+if command -v claude >/dev/null 2>&1; then
+    export CLAUDE_CLI_PATH="$(command -v claude)"
+fi
+
+# The log names a Vite dev-server URL (port 5173). The package has no dev server, so only SERVER_PORT is opened.
+cloudcli &
+PID=$!
+
+if ! condatainer _helper ready \
+    --port "$CNT_HELPER_PORT" \
+    --pid "$PID"; then
+    condatainer _helper message --level error "CloudCLI exited while starting."
+    exit 1
+fi
+
+wait $PID

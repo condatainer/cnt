@@ -1,0 +1,17 @@
+#!/bin/bash
+#DESC: opencode {{version}}, open-source coding agent for the terminal
+#URL: https://opencode.ai
+#TARGET: opencode/{{version}}
+
+#LICENSE: MIT
+
+#PH: version sort=down values=1.19.6
+
+#INPUT: pkg arch=amd64 url=https://registry.npmjs.org/opencode-linux-x64/-/opencode-linux-x64-{{version}}.tgz
+#INPUT: pkg arch=arm64 url=https://registry.npmjs.org/opencode-linux-arm64/-/opencode-linux-arm64-{{version}}.tgz
+
+#AUTOUPDATE: ph.version source=npm query=opencode-ai regex=@semver min=1.19.6
+
+# The package holds one self-contained binary, so no Node is needed.
+mkdir -p "$CNT_BUILD_PREFIX/bin"
+tar -xzf "$CNT_BUILD_INPUT_pkg" -C "$CNT_BUILD_PREFIX/bin" --strip-components=2 --no-same-owner package/bin/opencode
