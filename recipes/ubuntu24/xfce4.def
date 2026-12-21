@@ -49,7 +49,9 @@ From: ubuntu:24.04
 
     # xfce4-session recommends a screen locker, and a locked session cannot be
     # unlocked: the container has no password for the user.
+    # The locker pulls in lightdm and its greeter stack, which nothing else needs.
     apt-get -y purge light-locker
+    apt-get -y autoremove --purge
 
     # LibreOffice
     # libreoffice: Writer, Calc, Impress, Draw, Math and Base, with Java for Base
