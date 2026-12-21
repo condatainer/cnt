@@ -9,32 +9,32 @@
     "code-server": {
       "description": "code-server (open-source VS Code, browser-based)",
       "path": "helpers/code-server",
-      "sha256": "17df493a953bbb001dd7f817b14597196975a63f155ad602d8e55b500e284d9a"
+      "sha256": "e0a8e7aa1b118e4f906d45335ce31f2572e5d1d53453807432f0d6a910b77f01"
     },
     "igv": {
       "description": "Integrative Genomics Viewer (VNC)",
       "path": "helpers/igv",
-      "sha256": "54faba2db6a3ca91b6c94393564a99a2035a121e7c10d4ae4190fce9dc71f747"
+      "sha256": "ef0db9336559c4ee602b986403a6a0c0f6210870d33d013f32c44bbce9c8d4ea"
     },
     "jupyterlab": {
       "description": "Jupyter Lab",
       "path": "helpers/jupyterlab",
-      "sha256": "c2b783ed4a0a088d1fe8478a44b7b8490e510aa12a6f86da647d572c2390b8bd"
+      "sha256": "5b3214ec2225a40bff3e1edc4669f2390d6398d9db5df2b978971af54a2c5164"
     },
     "rstudio-server": {
       "description": "RStudio Server (with R from base image)",
       "path": "helpers/rstudio-server",
-      "sha256": "5061cf81cde539534ee4a45cadcd51aee45732c4f79af5fe25c1a9f0d9ee46b1"
+      "sha256": "8f36e2cdaa5811aab1cea597c8b80b81757c574dacd9aec7e171e112ac61eed2"
     },
     "rstudio-server-conda": {
       "description": "RStudio Server (with Conda R)",
       "path": "helpers/rstudio-server-conda",
-      "sha256": "aaa5be396cc80f0982bc2d2b5891b3b46553b60ae1aae1bbe26c9192090a9971"
+      "sha256": "dae2462a36df57b17d5c4832cf721ac63f3284ee1d5452cd58cbdc7ecadb46cd"
     },
     "vscode-server": {
       "description": "VS Code Server",
       "path": "helpers/vscode-server",
-      "sha256": "aa5012929df39829bcf64e6c04bb7e8c6204ed4dc4e68f8e0671f16c52c28bf1"
+      "sha256": "d776a44b526f4071217f6f60788ed52c4c89cbb2cadc4bc833c48fe5b72b105a"
     },
     "vscode-tunnel": {
       "description": "VS Code Tunnel (with relay server)",
@@ -44,7 +44,7 @@
     "xfce4": {
       "description": "XFCE4 desktop (TurboVNC, browser client with audio)",
       "path": "helpers/xfce4",
-      "sha256": "05fb820b6efa800c62a5ee8999ac9e1d22c4045ce2bab97cbcaf073f7056f4cc"
+      "sha256": "0e27ebf1575110ab6fbb32f57d02ff829efece612359e67733ac6e170c6577f4"
     }
   }
 }
