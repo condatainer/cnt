@@ -1,5 +1,6 @@
 #!/bin/bash
 #DESC: Integrative Genomics Viewer (VNC)
+#URL_MODE: strip
 
 #NCPU: 3
 #MEM: 12G
@@ -8,7 +9,7 @@
 #DEP: base
 #DEP: xfce4
 #DEP: turbovnc
-#DEP: cnt-vnc-viewer
+#DEP: cnt-vnc-viewer min=0.1.1
 #SLOT: igv desc='IGV version' \
 #      default=igv/2.19.9 sort=down choices=igv/2.19.9,igv/2.19.8,igv/2.19.7,igv/2.19.6,igv/2.19.4,igv/2.19.3,igv/2.19.2,igv/2.19.1,igv/2.17.4,igv/2.17.3,igv/2.16.2,igv/2.13.2,igv/2.13.1,igv/2.13.0,igv/2.12.3,igv/2.12.2,igv/2.12.1,igv/2.12.0,igv/2.11.9,igv/2.11.7,igv/2.11.6,igv/2.11.5,igv/2.11.4,igv/2.11.3,igv/2.11.2,igv/2.11.1,igv/2.11.0,igv/2.10.3,igv/2.10.2,igv/2.10.0,igv/2.9.5,igv/2.9.4,igv/2.9.3,igv/2.9.2,igv/2.9.1,igv/2.9.0,igv/2.8.13,igv/2.8.12,igv/2.8.11,igv/2.8.10,igv/2.8.9,igv/2.8.8,igv/2.8.6,igv/2.8.5,igv/2.8.4,igv/2.8.3,igv/2.8.2,igv/2.8.1,igv/2.8.0,igv/2.5.2,igv/2.4.17,igv/2.4.16,igv/2.4.9,igv/2.4.6,igv/2.3.98
 

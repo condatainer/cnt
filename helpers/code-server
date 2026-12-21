@@ -1,5 +1,6 @@
 #!/bin/bash
 #DESC: code-server (open-source VS Code, browser-based)
+#URL_MODE: strip
 
 #NCPU: 4
 #MEM: 16G
@@ -23,6 +24,7 @@ fi
 code-server \
     --disable-update-check \
     --bind-addr "${CNT_HELPER_BIND_ADDR:-127.0.0.1}:${CNT_HELPER_PORT}" \
+    ${CNT_HELPER_BASE_PATH:+--abs-proxy-base-path "$CNT_HELPER_BASE_PATH"} \
     $AUTH_OPTS \
     "${CNT_HELPER_CWD:-.}" &
 PID=$!

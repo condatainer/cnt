@@ -1,5 +1,6 @@
 #!/bin/bash
 #DESC: XFCE4 desktop (TurboVNC, browser client with audio)
+#URL_MODE: strip
 
 #NCPU: 3
 #MEM: 12G
@@ -9,7 +10,7 @@
 #DEP: xfce4
 #DEP: turbovnc
 #DEP: virtualgl optional=true
-#DEP: cnt-vnc-viewer
+#DEP: cnt-vnc-viewer min=0.1.1
 
 #BIND: $CNT_HELPER_STATE_DIR/vnc:$HOME/.vnc
 

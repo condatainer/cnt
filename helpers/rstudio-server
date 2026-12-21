@@ -1,5 +1,6 @@
 #!/bin/bash
 #DESC: RStudio Server (with R from base image)
+#URL_MODE: strip
 
 #NCPU: 4
 #MEM: 16G
@@ -98,6 +99,7 @@ fi
     --server-data-dir="$CNT_HELPER_TMPDIR" \
     --www-address="${CNT_HELPER_BIND_ADDR:-127.0.0.1}" \
     --www-port="$CNT_HELPER_PORT" \
+    ${CNT_HELPER_BASE_PATH:+--www-root-path="$CNT_HELPER_BASE_PATH"} \
     --rsession-which-r=/usr/bin/R \
     --rsession-path="$CNT_HELPER_STATE_DIR/rsession.sh" \
     --database-config-file="$CNT_HELPER_STATE_DIR/database.conf" \

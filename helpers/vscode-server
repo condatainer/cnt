@@ -1,5 +1,6 @@
 #!/bin/bash
 #DESC: VS Code Server
+#URL_MODE: base
 
 #NCPU: 4
 #MEM: 16G
@@ -58,6 +59,7 @@ fi
     --connection-token-file "$CNT_HELPER_TMPDIR/vscode-token" \
     --host "${CNT_HELPER_BIND_ADDR:-127.0.0.1}" \
     --port "$CNT_HELPER_PORT" \
+    ${CNT_HELPER_BASE_PATH:+--server-base-path "$CNT_HELPER_BASE_PATH"} \
     --server-data-dir "$CODE_DIR/server" \
     --accept-server-license-terms &
 PID=$!
@@ -68,7 +70,7 @@ _told=0
 for _ in $(seq 1 90); do
     kill -0 "$PID" 2>/dev/null || exit 1
     _code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 \
-        "http://127.0.0.1:${CNT_HELPER_PORT}/?tkn=${TOKEN}" 2>/dev/null || true)
+        "http://127.0.0.1:${CNT_HELPER_PORT}${CNT_HELPER_BASE_PATH:-}/?tkn=${TOKEN}" 2>/dev/null || true)
     case "$_code" in
         000) ;;
         202)

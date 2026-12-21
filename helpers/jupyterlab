@@ -1,5 +1,6 @@
 #!/bin/bash
 #DESC: Jupyter Lab
+#URL_MODE: base
 
 #NCPU: 4
 #MEM: 16G
@@ -22,6 +23,7 @@ jupyter-lab \
     --no-browser \
     --ip="${CNT_HELPER_BIND_ADDR:-127.0.0.1}" \
     --port "$CNT_HELPER_PORT" \
+    ${CNT_HELPER_BASE_PATH:+--ServerApp.base_url="$CNT_HELPER_BASE_PATH/"} \
     ${CNT_HELPER_BIND_ALL:+--ServerApp.allow_remote_access=True} &
 PID=$!
 
