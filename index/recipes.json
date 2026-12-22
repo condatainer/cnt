@@ -16,7 +16,7 @@
       "description": "Claude Code {{version}}, Anthropic's coding agent for the terminal",
       "path": "recipes/claude-code-template",
       "ph": {
-        "version": [{"values": ["2.1.354"]}]
+        "version": [{"values": ["2.1.355", "2.1.354"]}]
       },
       "target_template": "claude-code/{{version}}",
       "url": "https://github.com/anthropics/claude-code"
@@ -254,7 +254,7 @@
       "description": "RStudio Server {{version}} on Ubuntu 24.04",
       "path": "recipes/ubuntu24/rstudio-server-template.def",
       "ph": {
-        "version": [{"values": ["2026.12.0-298", "2026.11.1-204", "2026.11.0-203", "2026.10.1-239", "2026.10.0-233", "2026.09.0-174", "2026.06.0-242"]}]
+        "version": [{"values": ["2026.12.1-304", "2026.12.0-298", "2026.11.1-204", "2026.11.0-203", "2026.10.1-239", "2026.10.0-233", "2026.09.0-174", "2026.06.0-242"]}]
       },
       "target_template": "ubuntu24/rstudio-server/{{version}}",
       "url": "https://posit.co/products/open-source/rstudio-server/"
