@@ -5,7 +5,7 @@
 
 #REDISTRIBUTE: no
 
-#PH: version sort=down values=2.1.355,2.1.354
+#PH: version sort=down values=2.1.357,2.1.356,2.1.355,2.1.354
 
 #INPUT: pkg arch=amd64 url=https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-{{version}}.tgz
 #INPUT: pkg arch=arm64 url=https://registry.npmjs.org/@anthropic-ai/claude-code-linux-arm64/-/claude-code-linux-arm64-{{version}}.tgz

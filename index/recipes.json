@@ -16,7 +16,7 @@
       "description": "Claude Code {{version}}, Anthropic's coding agent for the terminal",
       "path": "recipes/claude-code-template",
       "ph": {
-        "version": [{"values": ["2.1.355", "2.1.354"]}]
+        "version": [{"values": ["2.1.357", "2.1.356", "2.1.355", "2.1.354"]}]
       },
       "target_template": "claude-code/{{version}}",
       "url": "https://github.com/anthropics/claude-code"
@@ -55,7 +55,7 @@
       "description": "Codex {{version}}, OpenAI's coding agent for the terminal",
       "path": "recipes/codex-template",
       "ph": {
-        "version": [{"values": ["0.179.0"]}]
+        "version": [{"values": ["0.180.0", "0.179.0"]}]
       },
       "target_template": "codex/{{version}}",
       "url": "https://github.com/openai/codex"

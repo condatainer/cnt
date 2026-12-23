@@ -5,7 +5,7 @@
 
 #LICENSE: Apache-2.0
 
-#PH: version sort=down values=0.179.0
+#PH: version sort=down values=0.180.0,0.179.0
 
 #INPUT: pkg arch=amd64 url=https://registry.npmjs.org/@openai/codex/-/codex-{{version}}-linux-x64.tgz
 #INPUT: pkg arch=arm64 url=https://registry.npmjs.org/@openai/codex/-/codex-{{version}}-linux-arm64.tgz
