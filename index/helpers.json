@@ -24,7 +24,7 @@
     "rstudio-server": {
       "description": "RStudio Server (with R from base image)",
       "path": "helpers/rstudio-server",
-      "sha256": "8f36e2cdaa5811aab1cea597c8b80b81757c574dacd9aec7e171e112ac61eed2"
+      "sha256": "eb624864a3fb88169efb0bd66a3a52592c623db70f4f2a92c30b9a889b6d2fd8"
     },
     "rstudio-server-conda": {
       "description": "RStudio Server (with Conda R)",
