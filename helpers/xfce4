@@ -116,13 +116,13 @@ if [ -z "$DISPLAY_NUM" ]; then
 fi
 export DISPLAY=":${DISPLAY_NUM}"
 
-cnt-vnc-viewer \
+# The token goes in the environment, so it is not in the process arguments other users can see.
+AUTH_TOKEN="$VIEWER_TOKEN" cnt-vnc-viewer \
     -listen-http "${CNT_HELPER_BIND_ADDR:-127.0.0.1}:$CNT_HELPER_PORT" \
     -vnc-addr "127.0.0.1:$VNC_PORT" \
     -native-geometry "$GEOMETRY" \
     -pulse-spawn \
     -pulse-server "$PULSE_SERVER" \
-    -auth-token "$VIEWER_TOKEN" \
     -log-file "$CNT_HELPER_STATE_DIR/cnt-vnc-viewer.log" &
 VIEWER_PID=$!
 
