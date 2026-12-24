@@ -14,7 +14,7 @@
     "igv": {
       "description": "Integrative Genomics Viewer (VNC)",
       "path": "helpers/igv",
-      "sha256": "ef0db9336559c4ee602b986403a6a0c0f6210870d33d013f32c44bbce9c8d4ea"
+      "sha256": "cd54c8518d91570eac53598a14c02310e96b70f20254c78a4e31b639c0eccab6"
     },
     "jupyterlab": {
       "description": "Jupyter Lab",
@@ -44,7 +44,7 @@
     "xfce4": {
       "description": "XFCE4 desktop (TurboVNC, browser client with audio)",
       "path": "helpers/xfce4",
-      "sha256": "0e27ebf1575110ab6fbb32f57d02ff829efece612359e67733ac6e170c6577f4"
+      "sha256": "dffa5da06ced1cd97e61eb56796f5d08f54bcfa54b49b0acc53dd57ac2439e46"
     }
   }
 }
