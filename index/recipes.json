@@ -25,7 +25,7 @@
       "description": "CloudCLI {{version}}, web UI for Claude Code and Codex",
       "path": "recipes/cloudcli-template",
       "ph": {
-        "version": [{"values": ["1.37.14"]}]
+        "version": [{"values": ["1.37.15", "1.37.14"]}]
       },
       "target_template": "cloudcli/{{version}}",
       "url": "https://github.com/siteboon/claudecodeui"
