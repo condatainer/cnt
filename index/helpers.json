@@ -4,54 +4,49 @@
     "cloudcli": {
       "description": "CloudCLI (web UI for Claude Code and Codex)",
       "path": "helpers/cloudcli",
-      "sha256": "d8a34d16a60d394edd5e008c78baddab303cd2c472acc7af2c66c9f9c79ff702"
+      "sha256": "72272de36f63b53fc1781d7b8848f83578a06be5229e34afd3e6f5efe975a5c1"
     },
     "code-server": {
       "description": "code-server (open-source VS Code, browser-based)",
       "min_version": "0.4.0",
       "path": "helpers/code-server",
-      "sha256": "fb215b145f90122611687e8d2fc990b347e3a94d5895ef5730880e1edbb6f955"
+      "sha256": "1e7b07f22b4217f66d565adcfab92cefca36eafbb4541deaa75e72e962505099"
     },
     "igv": {
       "description": "Integrative Genomics Viewer (VNC)",
       "min_version": "0.4.0",
       "path": "helpers/igv",
-      "sha256": "cacad0a27030e03943227c9bd2220e2e29a48feef108e5a0df212479098a86f2"
+      "sha256": "7b83dbb0b96922257c6c236efcf41a5acd01f9b64269335835bf907fce19b267"
     },
     "jupyterlab": {
       "description": "Jupyter Lab",
       "min_version": "0.4.0",
       "path": "helpers/jupyterlab",
-      "sha256": "086890cc93b13db4558689ab8f1a7a4887988468f637646529fc4f7513d8b697"
+      "sha256": "ee79277bf5b73d85d1cc848f20dbf9316956d48803f2144e8ebe817bd337a6d7"
     },
     "rstudio-server": {
       "description": "RStudio Server (with R from base image)",
       "min_version": "0.4.0",
       "path": "helpers/rstudio-server",
-      "sha256": "47999d7bbb9ca9cabe622cc0a6ded61df6f6e25c78f9c94622aebeb123102892"
+      "sha256": "9770f424aa2b39126bfa8c4d20b42e87d64eabd1c8ba4087a7e474d73bf0a264"
     },
     "rstudio-server-conda": {
       "description": "RStudio Server (with Conda R)",
       "min_version": "0.4.0",
       "path": "helpers/rstudio-server-conda",
-      "sha256": "3f1f2a75811b0cdcb9ce935577bbdce93d057043c246d4a4f25689214bc23eea"
+      "sha256": "c375ce8f1e082ec34f23673afe1a9fe885ef24ea08292e39a86080a5ae095869"
     },
     "vscode-server": {
       "description": "VS Code Server",
       "min_version": "0.4.0",
       "path": "helpers/vscode-server",
-      "sha256": "5dd3169e51cf432b937d295138cdcf5c15d8af3a15521d76ec24ebfb15cd8945"
-    },
-    "vscode-tunnel": {
-      "description": "VS Code Tunnel (with relay server)",
-      "path": "helpers/vscode-tunnel",
-      "sha256": "5e5b0830b19b456bfd77591b0caaffe62cecc69e4ed3a5a0222fca6834a47dd8"
+      "sha256": "7031f04051072568fda1a3c1bd1e5ecf7604348ffb3c19ae5b7e3b970704353c"
     },
     "xfce4": {
       "description": "XFCE4 desktop (TurboVNC, browser client with audio)",
       "min_version": "0.4.0",
       "path": "helpers/xfce4",
-      "sha256": "637ecf23ff6ef6b6aa03ab7042412e94b67fa203c0ea746a3e538042046d9e6c"
+      "sha256": "ed1d5f8feb2c8d2693cde0d385fcd749aa4cc8e6ed4be034e1c6efd5d582dbec"
     }
   }
 }
