@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+#DESC: Cytoscape {{version}}, a network visualization desktop app
+#URL: https://cytoscape.org
+#TARGET: cytoscape/{{version}}
+
+#PH: version sort=down values=3.10.5,3.10.4,3.10.3,3.10.2,3.10.1,3.10.0
+#VAR: java value=17 ph.version=3.10
+
+#INPUT: pkg arch=amd64 url=https://github.com/cytoscape/cytoscape/releases/download/{{version}}/cytoscape-unix-{{version}}.tar.gz
+
+#AUTOUPDATE: ph.version source=github query=cytoscape/cytoscape regex=@version min=3.10.0
+
+# The tarball holds no Java, so the image carries the newest OpenJDK {{java}} from Conda.
+# It has its own folder, so its commands and libraries stay off the image's PATH.
+# The JavaFX and LWJGL libraries are x86-64 builds, so the recipe is not noarch.
+app="$CNT_BUILD_PREFIX/lib/cytoscape"
+jdk="$CNT_BUILD_PREFIX/lib/jdk"
+mkdir -p "$app" "$CNT_BUILD_PREFIX/bin"
+tar -xf "$CNT_BUILD_INPUT_pkg" -C "$app" --strip-components=1 --no-same-owner \
+    --use-compress-program="pigz -d -p ${NCPU:-4}"
+micromamba create -y -q -p "$jdk" -c conda-forge "openjdk={{java}}"
+
+# cytoscape.sh writes this file beside itself when it is missing, which a
+# read-only image refuses, and then caps the heap at 1550 MB. The file keeps the
+# stack size Cytoscape writes and sets no heap, so JDK_JAVA_OPTIONS can.
+printf '%s\n' -Xss5M > "$app/Cytoscape.vmoptions"
+
+# A wrapper and not a link: cytoscape.sh finds its files from the path it is run by.
+#   - It runs the bundled Java, whatever other Java is loaded.
+#   - The REST service takes no password, so it listens on 127.0.0.1 unless asked.
+#     The port is picked free: another user's Cytoscape may hold the default 1234.
+cat > "$CNT_BUILD_PREFIX/bin/cytoscape" <<'EOF'
+#!/bin/bash
+# CYTOSCAPE_REST=local (default) | off | open (every network interface)
+# -R <port> chooses the REST port.
+lib="$(dirname "$(readlink -f "$0")")/../lib"
+export JAVA_HOME="$lib/jdk/lib/jvm"
+export PATH="$JAVA_HOME/bin:$PATH"
+
+case ${1:-} in
+    -h|--help)
+        "$lib/cytoscape/cytoscape.sh" "$@"
+        status=$?
+        printf '%s\n' 'CondaTainer: CYTOSCAPE_REST=local (default), off or open' \
+            '             -R <port> chooses the REST port'
+        exit $status
+        ;;
+    -v|--version) exec "$lib/cytoscape/cytoscape.sh" "$@" ;;
+esac
+
+port=
+prev=
+for arg in "$@"; do
+    case $prev in -R|--rest) port=$arg ;; esac
+    case $arg in
+        --rest=*) port=${arg#*=} ;;
+        -R?*) port=${arg#-R} ;;
+    esac
+    prev=$arg
+done
+
+opts=
+rest=${CYTOSCAPE_REST:-local}
+case $rest in
+    off)
+        opts+=" -Dorg.osgi.service.http.enabled=false"
+        ;;
+    local|open)
+        if [ -z "$port" ]; then
+            for _ in {1..50}; do
+                port=$((20000 + RANDOM % 20000))
+                (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null || break
+            done
+            # After the user's arguments: cytoscape.sh reads only the first.
+            set -- "$@" -R "$port"
+        fi
+        if [ "$rest" = local ]; then
+            opts+=" -Dorg.ops4j.pax.web.listening.addresses=127.0.0.1"
+            echo "Cytoscape REST: http://127.0.0.1:$port/v1" >&2
+        else
+            echo "Cytoscape REST: port $port is open to the network, with no password" >&2
+        fi
+        ;;
+    *)
+        echo "cytoscape: CYTOSCAPE_REST is local, off or open, not '$rest'" >&2
+        exit 2
+        ;;
+esac
+
+# What is already in JDK_JAVA_OPTIONS comes after, so it wins.
+export JDK_JAVA_OPTIONS="$opts ${JDK_JAVA_OPTIONS:-}"
+exec "$lib/cytoscape/cytoscape.sh" "$@"
+EOF
+chmod 755 "$CNT_BUILD_PREFIX/bin/cytoscape"

@@ -6,6 +6,7 @@ The icon of a helper is `<name>.svg` or `<name>.png`. A helper without one gets 
 |---|---|---|
 | `jupyterlab`, `rstudio-server`, `rstudio-server-conda`, `xfce4` | [Simple Icons](https://github.com/simple-icons/simple-icons) 16.42.0, in the brand's color | CC0-1.0 |
 | `vscode-server` | [VS Code icons](https://code.visualstudio.com/brand), unchanged | Microsoft's usage guidelines |
+| `cytoscape` | [cytoscape.org](https://cytoscape.org/images/logo/cy3logoOrange.svg), unchanged | [Allowed by the Cytoscape team](https://groups.google.com/g/cytoscape-helpdesk/c/Yx27gJZo9O4) in reference to Cytoscape |
 | `code-server` | [coder/code-server](https://github.com/coder/code-server), `src/browser/media/favicon.svg`, drawn in the text color | MIT, below |
 | `igv` | [igvteam/igv](https://github.com/igvteam/igv), `IGV_64.png` | MIT, below |
 

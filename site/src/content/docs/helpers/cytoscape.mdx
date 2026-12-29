@@ -1,0 +1,69 @@
+---
+title: cytoscape
+description: Cytoscape on a desktop in your browser, for drawing and analyzing networks.
+group: Desktop apps
+project: https://cytoscape.org/
+color: '#EA9123'
+---
+
+import { Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+[Cytoscape](https://cytoscape.org/) draws and analyzes networks, such as protein interactions and pathways. This helper runs it on a compute node, so it opens the files on the cluster and you do not copy them to your computer.
+
+## Start it
+
+<Tabs syncKey="start">
+<TabItem label="Dashboard">
+
+<Steps>
+
+1. Open the [dashboard](https://docs.condatainer.org/guides/helper/) and select **cytoscape** on the **Start** tab. If it is not there, add it under **Manage**.
+2. Choose the **Cytoscape version**, or keep the newest one.
+3. Click **Start**, then **Open** on the **Jobs** tab.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Terminal">
+
+```bash
+condatainer helper add cytoscape     # Once
+condatainer helper run cytoscape     # Start it
+condatainer helper status cytoscape  # Show the link
+```
+
+`helper run` asks before it submits the job. Add `-h` to see every setting.
+
+</TabItem>
+</Tabs>
+
+The link opens a desktop in your browser, and Cytoscape starts on it by itself. This can take half a minute. The link holds the password of the desktop, so do not share it.
+
+- If you close Cytoscape, open it again from the **Applications** menu of the desktop.
+- For large networks, ask for more memory on the **Start** tab.
+- Save your work with **File > Save Session** before the job ends.
+
+The folders of the desktop, such as **Documents** and **Downloads**, are in `~/desktop-home/`. To use other folders, see [Where your files are](xfce4.mdx#where-your-files-are).
+
+## Use a GPU
+
+A GPU arranges a large network faster. In our test with 4,000 nodes, it took about 1 second instead of 7.
+
+1. Ask for a GPU on the **Start** tab, or add `--gpu 1` to `helper run`.
+2. In Cytoscape, choose **Prefuse Force Directed OpenCL Layout** in the **Layout** menu.
+
+The other layouts and the drawing do not use the GPU. Without a GPU, this layout is not in the menu. This has been tested with an NVIDIA GPU.
+
+## Control it from R or Python
+
+The packages RCy3 for R and py4cytoscape for Python control Cytoscape through its REST service, which is off by default. To turn it on, set **rest** to `local` on the **Start** tab, or add `--param rest=local` to `helper run`.
+
+The address is in the **Messages** of the run. The service answers only on the same compute node, so run R or Python in a terminal on the desktop.
+
+:::caution
+The REST service has no password. While it is on, other users on the same compute node can control your Cytoscape.
+:::
+
+## Cite Cytoscape
+
+If you publish a figure made with Cytoscape, cite [Shannon et al., 2003](https://pubmed.ncbi.nlm.nih.gov/14597658/).

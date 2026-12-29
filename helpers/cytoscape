@@ -1,0 +1,184 @@
+#!/bin/bash
+#MIN_VERSION: 0.4.0
+#DESC: Cytoscape network visualization platform (VNC)
+#URL_MODE: strip
+
+#NCPU: 2
+#MEM: 8G
+#TIME: 8:00:00
+
+#DEP: base
+#DEP: xfce4
+#DEP: turbovnc
+#DEP: cnt-vnc-viewer min=0.1.1
+#SLOT: cytoscape desc='Cytoscape version' \
+#      default=cytoscape/3.10.5 sort=down choices=cytoscape/3.10.5,cytoscape/3.10.4,cytoscape/3.10.3,cytoscape/3.10.2,cytoscape/3.10.1,cytoscape/3.10.0
+
+#BIND: $CNT_HELPER_STATE_DIR/vnc:$HOME/.vnc
+
+#PARAM: rest export=CYTOSCAPE_REST desc='REST service for RCy3 and py4cytoscape' \
+#       default=off values=off,local
+
+#AUTOUPDATE: slot.cytoscape source=dep update_default=true
+
+# Check if 127.0.0.1:$1 is accepting TCP connections. Uses bash's /dev/tcp
+# redirection instead of `nc` — these images don't install netcat.
+_port_open() {
+    (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null
+}
+
+# 1. XDG user folders under one directory, so $HOME does not fill with Desktop, Documents, etc.
+# A file that is already there is kept, with the folders it names.
+if [ ! -e "$HOME/.config/user-dirs.dirs" ]; then
+    DESKTOP_HOME="$HOME/desktop-home"
+    mkdir -p "$HOME/.config" "$DESKTOP_HOME"/{Desktop,Documents,Downloads,Music,Pictures,Public,Templates,Videos}
+    cat > "$HOME/.config/user-dirs.dirs" <<EOT
+XDG_DESKTOP_DIR="$DESKTOP_HOME/Desktop"
+XDG_DOCUMENTS_DIR="$DESKTOP_HOME/Documents"
+XDG_DOWNLOAD_DIR="$DESKTOP_HOME/Downloads"
+XDG_MUSIC_DIR="$DESKTOP_HOME/Music"
+XDG_PICTURES_DIR="$DESKTOP_HOME/Pictures"
+XDG_PUBLICSHARE_DIR="$DESKTOP_HOME/Public"
+XDG_TEMPLATES_DIR="$DESKTOP_HOME/Templates"
+XDG_VIDEOS_DIR="$DESKTOP_HOME/Videos"
+EOT
+fi
+
+# 2. xstartup — per-id in state dir.
+cat > "$CNT_HELPER_STATE_DIR/xstartup" <<'EOF'
+#!/bin/sh
+unset SESSION_MANAGER
+unset DBUS_SESSION_BUS_ADDRESS
+exec dbus-launch --exit-with-session startxfce4
+EOF
+chmod +x "$CNT_HELPER_STATE_DIR/xstartup"
+
+# 3. XDG_RUNTIME_DIR — per-id to avoid dbus conflicts between sessions.
+export XDG_RUNTIME_DIR="$CNT_HELPER_TMPDIR/xdg_runtime"
+mkdir -p "$XDG_RUNTIME_DIR"
+chmod 700 "$XDG_RUNTIME_DIR"
+
+# 4. glib schemas — compile into per-job share dir (wiped by Slurm/cleanup; avoids quota).
+SCHEMA_DIR="$CNT_HELPER_TMPDIR/share/glib-2.0/schemas"
+mkdir -p "$SCHEMA_DIR"
+cp -r /usr/share/glib-2.0/schemas/* "$SCHEMA_DIR/" 2>/dev/null || true
+glib-compile-schemas "$SCHEMA_DIR" 2>/dev/null || true
+export XDG_DATA_DIRS="$CNT_HELPER_TMPDIR/share:/usr/local/share:/usr/share"
+xdg-user-dirs-update 2>/dev/null || true
+
+# Cytoscape launcher wrapper — tricks Karaf's console stdin read into blocking
+# forever by piping from sleep infinity.  Without a real TTY (Terminal=false),
+# stdin would be EOF and the console thread would call shutdown immediately.
+cat > "$CNT_HELPER_TMPDIR/cytoscape-launch.sh" <<'EOF'
+#!/bin/bash
+exec 0< <(sleep infinity)
+exec cytoscape
+EOF
+chmod +x "$CNT_HELPER_TMPDIR/cytoscape-launch.sh"
+
+# Cytoscape desktop entry.
+mkdir -p "$CNT_HELPER_TMPDIR/share/applications"
+cat > "$CNT_HELPER_TMPDIR/share/applications/cytoscape.desktop" <<EOF
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Cytoscape
+Comment=Network Biology Visualization Platform
+Exec=$CNT_HELPER_TMPDIR/cytoscape-launch.sh
+Terminal=false
+Categories=Science;Biology;
+EOF
+
+# Two secrets: the VNC password, of which only the first 8 characters count, and
+# the viewer's token, which gates its video and audio streams.
+mkdir -p "$HOME/.vnc"
+_secret=$(openssl rand -base64 24 | tr -dc 'A-Za-z0-9')
+VNC_PASSWD=${_secret:0:8}
+VIEWER_TOKEN=${_secret:8:16}
+printf '%s\n%s\n' "$VNC_PASSWD" "$VNC_PASSWD" | vncpasswd -f > "$HOME/.vnc/passwd"
+chmod 600 "$HOME/.vnc/passwd"
+
+GEOMETRY=1600x900
+
+# Cleanup trap. Stopping the viewer also stops the audio daemon it spawned.
+VIEWER_PID=""
+cleanup() {
+    if [ -n "$VIEWER_PID" ]; then
+        kill "$VIEWER_PID" 2>/dev/null
+        wait "$VIEWER_PID" 2>/dev/null
+    fi
+    vncserver -kill "$DISPLAY" >/dev/null 2>&1 || true
+    rm -f "/tmp/.X${DISPLAY_NUM}-lock" "/tmp/.X11-unix/X${DISPLAY_NUM}"
+    exit 0
+}
+trap cleanup SIGINT SIGTERM
+
+# The viewer's audio daemon creates this socket and the desktop plays to it.
+# Node-local, since a unix socket cannot live on the NFS state directory.
+export PULSE_SERVER="unix:$CNT_HELPER_TMPDIR/pulse/native"
+
+# With a GPU in the job, offer the OpenCL layout on it.
+#   - OpenCL finds only the NVIDIA driver: on the CPU driver of xfce4 the layout crashes Cytoscape.
+#   - Java loads the OpenCL loader of xfce4, since the one from the node does not read this folder.
+if [ -e /dev/nvidiactl ]; then
+    export OCL_ICD_VENDORS="$CNT_HELPER_TMPDIR/opencl"
+    mkdir -p "$OCL_ICD_VENDORS"
+    echo libnvidia-opencl.so.1 > "$OCL_ICD_VENDORS/nvidia.icd"
+    export JDK_JAVA_OPTIONS="-Dorg.lwjgl.opencl.libname=libOpenCL.so.1 ${JDK_JAVA_OPTIONS:-}"
+fi
+
+# Start TurboVNC — try displays in order; a failed attempt (e.g. lost a race
+# with another launch for the same display) just advances to the next
+# candidate instead of aborting. A failed attempt leaves that display's lock and
+# socket alone, since they may belong to the launch that won it.
+DISPLAY_NUM=""
+for i in $(seq 10 999); do
+    [ -f "/tmp/.X${i}-lock" ] && continue
+    VNC_PORT=$((5900 + i))
+    _port_open "$VNC_PORT" && continue
+    if { echo "=== attempt :${i} $(date) ==="; vncserver ":${i}" \
+            -geometry "$GEOMETRY" \
+            -depth 24 \
+            -localhost \
+            -securitytypes vnc \
+            -rfbport "$VNC_PORT" \
+            -rfbauth "$HOME/.vnc/passwd" \
+            -deferupdate 40 \
+            -xstartup "$CNT_HELPER_STATE_DIR/xstartup"; } >>"$CNT_HELPER_STATE_DIR/vncserver.log" 2>&1; then
+        DISPLAY_NUM=$i
+        break
+    fi
+done
+if [ -z "$DISPLAY_NUM" ]; then
+    condatainer _helper message "ERROR: No free X display found (tried :10-:999)"
+    exit 1
+fi
+export DISPLAY=":${DISPLAY_NUM}"
+
+# The token goes in the environment, so it is not in the process arguments other users can see.
+AUTH_TOKEN="$VIEWER_TOKEN" cnt-vnc-viewer \
+    -listen-http "${CNT_HELPER_BIND_ADDR:-127.0.0.1}:$CNT_HELPER_PORT" \
+    -vnc-addr "127.0.0.1:$VNC_PORT" \
+    -native-geometry "$GEOMETRY" \
+    -pulse-spawn \
+    -pulse-server "$PULSE_SERVER" \
+    -log-file "$CNT_HELPER_STATE_DIR/cnt-vnc-viewer.log" &
+VIEWER_PID=$!
+
+CYTOSCAPE_LOG="$CNT_HELPER_STATE_DIR/cytoscape.log"
+"$CNT_HELPER_TMPDIR/cytoscape-launch.sh" >"$CYTOSCAPE_LOG" 2>&1 &
+# The link holds both secrets, so it goes in the environment too.
+CNT_HELPER_URL_PATH="?autoconnect=true&scale=remote-resize&password=${VNC_PASSWD}&token=${VIEWER_TOKEN}" \
+    condatainer _helper ready --port "$CNT_HELPER_PORT"
+
+# The cytoscape command prints the address of its REST service as it starts.
+if [ "$CYTOSCAPE_REST" = local ]; then
+    for _ in {1..20}; do
+        REST_URL=$(grep -m1 -o 'http://127.0.0.1:[0-9]*/v1' "$CYTOSCAPE_LOG") && break
+        sleep 0.5
+    done
+    [ -n "$REST_URL" ] && condatainer _helper message "Cytoscape REST: $REST_URL"
+fi
+
+wait "$VIEWER_PID"
+cleanup
