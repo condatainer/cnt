@@ -3,9 +3,9 @@
 #DESC: Jupyter Lab
 #URL_MODE: base
 
-#NCPU: 4
-#MEM: 16G
-#TIME: 12:00:00
+#NCPU: 2
+#MEM: 8G
+#TIME: 8:00:00
 
 #ENV_PACKAGE: python     prompt='Python version'
 #ENV_PACKAGE: jupyterlab min=3

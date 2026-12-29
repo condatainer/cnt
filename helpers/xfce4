@@ -3,8 +3,8 @@
 #DESC: XFCE4 desktop (TurboVNC, browser client with audio)
 #URL_MODE: strip
 
-#NCPU: 3
-#MEM: 12G
+#NCPU: 2
+#MEM: 8G
 #TIME: 8:00:00
 
 #DEP: base

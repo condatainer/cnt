@@ -3,9 +3,9 @@
 #DESC: RStudio Server (with Conda R)
 #URL_MODE: strip
 
-#NCPU: 4
-#MEM: 16G
-#TIME: 12:00:00
+#NCPU: 2
+#MEM: 8G
+#TIME: 8:00:00
 
 #DEP: base
 #DEP: rstudio-server

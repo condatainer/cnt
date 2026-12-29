@@ -2,8 +2,8 @@
 #DESC: CloudCLI (web UI for Claude Code and Codex)
 
 #NCPU: 2
-#MEM: 8G
-#TIME: 12:00:00
+#MEM: 4G
+#TIME: 8:00:00
 #SINGLETON: true
 
 #DEP: cloudcli
