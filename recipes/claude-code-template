@@ -10,7 +10,7 @@
 #INPUT: pkg arch=amd64 url=https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-{{version}}.tgz
 #INPUT: pkg arch=arm64 url=https://registry.npmjs.org/@anthropic-ai/claude-code-linux-arm64/-/claude-code-linux-arm64-{{version}}.tgz
 
-#AUTOUPDATE: ph.version source=npm query=@anthropic-ai/claude-code regex=@semver min=2.1.354
+#AUTOUPDATE: ph.version source=npm query=@anthropic-ai/claude-code regex=@semver min=2.1.354 keep=20
 
 # The package holds one self-contained binary, so no Node is needed.
 mkdir -p "$CNT_BUILD_PREFIX/bin"

@@ -10,7 +10,7 @@
 #DEP: claude-code  optional=true  ## not needed when the binary is on PATH
 #DEP: codex        optional=true
 #DEP: cursor-agent optional=true
-#DEP: opencode     optional=true
+#DEP: opencode1    optional=true
 
 # CloudCLI creates its database on the first run, so a missing file means no account.
 db="${DATABASE_PATH:-$HOME/.cloudcli/auth.db}"

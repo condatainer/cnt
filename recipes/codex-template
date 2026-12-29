@@ -10,7 +10,7 @@
 #INPUT: pkg arch=amd64 url=https://registry.npmjs.org/@openai/codex/-/codex-{{version}}-linux-x64.tgz
 #INPUT: pkg arch=arm64 url=https://registry.npmjs.org/@openai/codex/-/codex-{{version}}-linux-arm64.tgz
 
-#AUTOUPDATE: ph.version source=npm query=@openai/codex regex=@semver min=0.179.0
+#AUTOUPDATE: ph.version source=npm query=@openai/codex regex=@semver min=0.179.0 keep=20
 
 # The package ships a static build with its helper programs beside codex. It is
 # kept whole under the prefix: bin/codex, codex-path/rg and codex-resources/.

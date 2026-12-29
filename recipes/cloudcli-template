@@ -7,7 +7,7 @@
 
 #PH: version sort=down values=1.37.15,1.37.14
 
-#AUTOUPDATE: ph.version source=npm query=@cloudcli-ai/cloudcli regex=@semver min=1.37.14
+#AUTOUPDATE: ph.version source=npm query=@cloudcli-ai/cloudcli regex=@semver min=1.37.14 keep=20
 
 # Node comes from Conda. The agent binaries are left out: claude-code and codex provide them.
 micromamba create -y -q -p "$CNT_BUILD_PREFIX" -c conda-forge nodejs
