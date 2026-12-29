@@ -1,0 +1,19 @@
+---
+title: Helpers
+description: Apps that run on a compute node and open in your browser.
+sidebar:
+  label: Overview
+  order: 0
+---
+
+import HelperCards from '../../../components/HelperCards.astro';
+
+A **helper** starts an app, such as RStudio or VS Code, on a compute node of your cluster and gives you a link to open in your browser. Add and start helpers in the [dashboard](https://docs.condatainer.org/guides/helper/), or from a terminal:
+
+```bash
+condatainer helper avail       # List the helpers you can add
+condatainer helper add <name>  # Add one
+condatainer helper run <name>  # Start it
+```
+
+<HelperCards />

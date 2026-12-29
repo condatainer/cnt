@@ -1,0 +1,106 @@
+---
+// The entries of the sidebar: a heading for each section, and an icon for each page.
+// The helpers are under the groups that the overview has.
+import { Icon } from '@astrojs/starlight/components';
+import { getHelpers, groups } from '../helpers';
+import HelperIcon from './HelperIcon.astro';
+
+const { sidebar } = Astro.locals.starlightRoute;
+const helpers = await getHelpers();
+const icons: Record<string, 'rocket' | 'add-document' | 'puzzle' | 'random'> = {
+	Overview: 'rocket',
+	'Add a Recipe': 'add-document',
+	'Add a Helper': 'puzzle',
+	'Keep a Recipe Current': 'random',
+};
+
+const sections = sidebar.flatMap((section) => {
+	if (section.type !== 'group') return [];
+	const links = section.entries
+		.filter((entry) => entry.type === 'link')
+		.map((link) => ({ ...link, helper: helpers.find(({ href }) => href === link.href) }));
+	return [
+		{ label: section.label, links: links.filter(({ helper }) => !helper), groups: groups
+			.map((label) => ({ label, links: links.filter(({ helper }) => helper?.group === label) }))
+			.filter(({ links }) => links.length > 0) },
+	];
+});
+---
+
+{
+	sections.map((section) => (
+		<div class="section">
+			<h2>{section.label}</h2>
+			{[{ label: '', links: section.links }, ...section.groups].map(({ label, links }) => (
+				<>
+					{label && <h3>{label}</h3>}
+					<ul>
+						{links.map((link) => (
+							<li>
+								<a href={link.href} aria-current={link.isCurrent && 'page'}>
+									{link.helper ? (
+										<HelperIcon name={link.helper.name} group={link.helper.group} />
+									) : (
+										icons[link.label] && <Icon name={icons[link.label]} />
+									)}
+									<span>{link.label}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</>
+			))}
+		</div>
+	))
+}
+
+<style>
+	.section + .section {
+		margin-top: 1.25rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--sl-color-hairline-light);
+	}
+	h2 {
+		padding: 0 0.75rem 0.35rem;
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-base);
+		font-weight: 700;
+	}
+	h3 {
+		padding: 0.85rem 0.75rem 0.25rem;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+	}
+	ul {
+		list-style: none;
+		padding: 0;
+	}
+	a {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.35rem 0.75rem;
+		border-radius: 0.5rem;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+		line-height: 1.4;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+	a:hover {
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+	}
+	a[aria-current='page'] {
+		background: color-mix(in srgb, var(--sl-color-accent) 15%, transparent);
+		color: var(--sl-color-text-accent);
+		font-weight: 600;
+	}
+	a > :global(svg),
+	a > :global(.helper-icon) {
+		flex-shrink: 0;
+		width: 1.15rem;
+		height: 1.15rem;
+	}
+</style>

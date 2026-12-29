@@ -1,0 +1,64 @@
+---
+title: rstudio-server-conda
+description: RStudio in your browser, with R and its packages from Conda.
+group: Notebooks and R
+project: https://github.com/rstudio/rstudio
+color: '#75AADB'
+---
+
+import { Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+This helper runs [RStudio](https://github.com/rstudio/rstudio) with the R in your own Conda environment. R, its packages and other Conda tools are then in one file, your environment overlay.
+
+If you prefer `install.packages`, use [`rstudio-server`](rstudio-server.mdx) instead. Its page compares the two.
+
+## Start it
+
+It needs an environment overlay with R in it, which you make once.
+
+<Tabs syncKey="start">
+<TabItem label="Dashboard">
+
+<Steps>
+
+1. Open the [dashboard](https://docs.condatainer.org/guides/helper/) and select **rstudio-server-conda** on the **Start** tab. If it is not there, add it under **Manage**.
+2. Next to the environment overlay, click **New** and choose the **R version**. Then click **Create & Use**.
+3. Click **Start**, then **Open** on the **Jobs** tab.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Terminal">
+
+```bash
+condatainer helper add rstudio-server-conda             # Once
+condatainer overlay create env.img -- r-base=4.5        # Once
+condatainer helper run rstudio-server-conda -e env.img  # Start it
+condatainer helper status rstudio-server-conda          # Show the link
+```
+
+`helper run` asks before it submits the job. Add `-h` to see every setting.
+
+</TabItem>
+</Tabs>
+
+The dashboard also pins the R version, so installing packages later does not change it. If you made the overlay in a terminal, run `mm pin add r-base=4.5` in RStudio once.
+
+The default memory suits scripts and small tables. For large data, such as single-cell counts, ask for more on the **Start** tab, or with `--mem 32G` in a terminal.
+
+## Install R packages
+
+Open the **Terminal** tab in RStudio and use `mm`, which adds Conda packages to your environment overlay:
+
+```bash
+mm install r-tidyverse bioconductor-deseq2
+```
+
+- Most CRAN packages are named `r-<name>`, and Bioconductor packages `bioconductor-<name>`, all in lower case.
+- To find a package, run `mm search r-<name>`.
+- Use `mm` instead of `install.packages`, so that Conda keeps the packages compatible with each other.
+- If a package that is already loaded was updated, restart R with **Session > Restart R**.
+
+## Open your folder as a project
+
+This works as in `rstudio-server`: see [Open your folder as a project](rstudio-server.mdx#open-your-folder-as-a-project).

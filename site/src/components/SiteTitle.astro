@@ -1,0 +1,49 @@
+---
+import { logos } from 'virtual:starlight/user-images';
+import config from 'virtual:starlight/user-config';
+const { siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title sl-flex">
+	{
+		config.logo && logos.dark && (
+			<img alt={config.logo.alt} src={logos.dark.src} width={logos.dark.width} height={logos.dark.height} />
+		)
+	}
+	{/* "CNT" as shapes, so no font has to load. The logo's alt text names the link. */}
+	<svg class="wordmark" viewBox="0 -720 2129 740" aria-hidden="true">
+		<path class="title-head" d="M413 11Q299 11 218 -34Q137 -79 94 -160Q50 -242 50 -353Q50 -436 74 -502Q99 -569 146 -616Q193 -664 260 -690Q328 -716 413 -716Q463 -716 514 -704Q566 -691 604 -668Q629 -654 638 -633Q647 -612 644 -591Q640 -570 626 -555Q613 -540 593 -536Q573 -532 548 -545Q518 -563 485 -571Q452 -579 418 -579Q351 -579 306 -552Q260 -526 237 -476Q214 -426 214 -353Q214 -281 237 -230Q260 -179 306 -152Q351 -126 418 -126Q450 -126 484 -134Q517 -142 548 -159Q574 -172 594 -168Q615 -165 628 -150Q642 -136 646 -116Q649 -96 641 -76Q633 -56 611 -42Q574 -17 520 -3Q466 11 413 11Z" />
+		<path class="title-head" d="M847 9Q812 9 794 -10Q775 -30 775 -66V-636Q775 -674 794 -694Q812 -714 843 -714Q870 -714 884 -704Q899 -693 918 -669L1242 -256V-640Q1242 -675 1260 -694Q1279 -714 1314 -714Q1349 -714 1368 -694Q1386 -675 1386 -640V-63Q1386 -30 1369 -10Q1352 9 1323 9Q1295 9 1278 -2Q1262 -13 1243 -37L919 -451V-66Q919 -30 901 -10Q883 9 847 9Z" />
+		<path class="title-tail" d="M1794 9Q1756 9 1736 -12Q1716 -33 1716 -71V-577H1539Q1508 -577 1491 -594Q1474 -611 1474 -641Q1474 -672 1491 -688Q1508 -705 1539 -705H2048Q2079 -705 2096 -688Q2113 -672 2113 -641Q2113 -611 2096 -594Q2079 -577 2048 -577H1871V-71Q1871 -33 1852 -12Q1832 9 1794 9Z" />
+	</svg>
+</a>
+
+<style>
+	@layer starlight.core {
+		.site-title {
+			align-items: center;
+			gap: 0.6rem;
+			font-size: var(--sl-text-h3);
+			text-decoration: none;
+			min-width: 0;
+		}
+		img {
+			height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
+			width: auto;
+			max-width: 100%;
+			object-fit: contain;
+			object-position: 0 50%;
+		}
+		.wordmark {
+			height: 0.74em;
+			width: auto;
+			flex-shrink: 0;
+		}
+		.title-head {
+			fill: var(--cnt-green);
+		}
+		.title-tail {
+			fill: var(--sl-color-accent);
+		}
+	}
+</style>

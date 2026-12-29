@@ -1,0 +1,62 @@
+---
+title: Collection of Neat Things
+description: The recipes and helpers that come with CondaTainer.
+template: splash
+hero:
+  title: '<span class="cnt-green">C</span>ollection of <span class="cnt-green">N</span>eat <span class="cnt-blue">T</span>hings'
+  tagline: The recipes and helpers that come with <a href="https://docs.condatainer.org/">CondaTainer</a>. Run apps such as RStudio on a compute node, and install tools, reference data and OS images by name.
+  image:
+    file: ../../assets/logo_icon.svg
+    alt: ''
+  actions:
+    - text: Browse helpers
+      link: helpers/
+      icon: right-arrow
+    - text: Add a recipe
+      link: contribute/recipe/
+      variant: secondary
+    - text: View on GitHub
+      link: https://github.com/condatainer/cnt
+      variant: minimal
+      icon: github
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import HelperTiles from '../../components/HelperTiles.astro';
+
+## Apps in your browser
+
+A **helper** starts an app on a compute node and gives you a link to open.
+
+<HelperTiles />
+
+## Software and data by name
+
+A **recipe** builds an overlay, one file that holds a tool, a data set or an operating system image.
+
+<CardGrid>
+	<Card title="Tools" icon="puzzle">
+		What Conda does not have, such as Cell Ranger, Claude Code and code-server.
+
+		```bash
+		condatainer create claude-code
+		```
+	</Card>
+	<Card title="Reference data" icon="database">
+		Human and mouse genomes, GENCODE annotations, and STAR and Salmon indexes.
+
+		```bash
+		condatainer create grch38/gtf/gencode/47
+		```
+	</Card>
+	<Card title="OS images" icon="linux">
+		R, RStudio Server and a Linux desktop, on Ubuntu.
+
+		```bash
+		condatainer create r/4.5.3
+		```
+	</Card>
+	<Card title="Something missing?" icon="add-document">
+		Add it, and every CondaTainer user can install it. Start with [Add a Recipe](contribute/recipe.md) or [Add a Helper](contribute/helper.md).
+	</Card>
+</CardGrid>

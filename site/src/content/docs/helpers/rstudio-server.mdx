@@ -1,0 +1,128 @@
+---
+title: rstudio-server
+description: RStudio in your browser, with the R version you choose. Install packages with install.packages.
+group: Notebooks and R
+project: https://github.com/rstudio/rstudio
+color: '#75AADB'
+---
+
+import { Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+[RStudio](https://github.com/rstudio/rstudio) is an editor for R, with a console, plots and a file browser. This helper runs it on a compute node, with an R version that you choose from a list.
+
+There are two RStudio helpers. They differ in where R comes from:
+
+| | `rstudio-server` | [`rstudio-server-conda`](rstudio-server-conda.mdx) |
+|---|---|---|
+| R comes from | A ready-made image with one R version | Conda, in your environment overlay |
+| Install R packages with | `install.packages` or `pak` | `mm install` |
+| Choose it when | You work mostly in R, or follow instructions that use `install.packages` | You want R and other Conda tools in one environment |
+
+## Start it
+
+It needs an environment overlay, a writable file that keeps the R packages you install.
+
+<Tabs syncKey="start">
+<TabItem label="Dashboard">
+
+<Steps>
+
+1. Open the [dashboard](https://docs.condatainer.org/guides/helper/) and select **rstudio-server** on the **Start** tab. If it is not there, add it under **Manage**.
+2. Choose the **R version**. If its overlay is not installed yet, it is added before the job starts.
+3. Next to the environment overlay, click **New** and then **Create & Use**, or select one that you have.
+4. Click **Start**, then **Open** on the **Jobs** tab.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Terminal">
+
+```bash
+condatainer helper add rstudio-server                              # Once
+condatainer overlay create env.img                                 # Once
+condatainer helper run rstudio-server --slot r=r/4.5.3 -e env.img  # Start it
+condatainer helper status rstudio-server                           # Show the link
+```
+
+`helper run` asks before it submits the job. Add `-h` to see every setting.
+
+</TabItem>
+</Tabs>
+
+The default memory suits scripts and small tables. For large data, such as single-cell counts, ask for more on the **Start** tab, or with `--mem 32G` in a terminal.
+
+## Install R packages
+
+Install packages in the RStudio console as usual:
+
+```r
+install.packages("pak")
+pak::pak("tidyverse")
+```
+
+- The packages go into your environment overlay, so they are there the next time you start with the same file.
+- Compilers and common system libraries are included, so packages that need compiling can be installed.
+- Each R version has its own packages. After you change the R version, install them again.
+- If an install stops with "No space left on device", the overlay is full. See [Size and files](https://docs.condatainer.org/guides/environments/#size-and-files) to make it larger.
+
+### Keep packages out of your home directory
+
+If your home directory already has a library for this R version, R installs packages there instead. To check, run this in the console:
+
+```r
+.libPaths()
+```
+
+The first path is where packages go. If it is in your home directory, add this line to the file `.Rprofile` in your working directory, then restart R with **Session > Restart R**:
+
+```r
+.libPaths(character())
+```
+
+### Install prebuilt packages
+
+Compiling a large package can take a long time. Posit, the company behind RStudio, offers packages that are already compiled. To use them, run this in the console before you install:
+
+```r
+source("https://raw.githubusercontent.com/condatainer/cnt/main/assets/helpers/rstudio-server/p3m-repos.R")
+```
+
+The same line is in the **Messages** of the run, with a copy button. It chooses the Bioconductor release for your R version, and CRAN packages from the same time. It lasts until R restarts, so run it again when you install more packages later.
+
+After that, you can change the choice:
+
+```r
+.set_repository_options("cran", latest_cran = TRUE)  # The newest CRAN packages
+.set_repository_options()                            # The versions that fit your R again
+.set_repository_options("reset")                     # The settings from before
+```
+
+## Open your folder as a project
+
+RStudio starts in your working directory. The first time, open that folder as an RStudio project, so that RStudio brings back your open files at the next start. The line to run is in the **Messages** of the run, with a copy button:
+
+```r
+.rs.api.openProject("/path/to/folder")
+```
+
+- The helper adds a small file, `<folder>.Rproj`, that makes the folder a project.
+- RStudio keeps its session in the folders `.rstudio/` and `.Rproj.user/`. In a Git repository, add both to `.gitignore`.
+
+## Use Python from R
+
+The R package [reticulate](https://rstudio.github.io/reticulate/) runs Python code from R. Install Python in the **Terminal** tab of RStudio, where `mm` adds Conda packages to your environment overlay:
+
+```bash
+mm install python=3.12 conda numpy
+```
+
+Then restart R, and check in the console that reticulate finds it:
+
+```r
+install.packages("reticulate")
+reticulate::py_config()
+```
+
+- The output shows `/cnt_env/bin/python`, the Python in your environment overlay.
+- Include `conda`, because reticulate needs it to load this Python.
+- Add more Python packages with `mm install`, not from R.

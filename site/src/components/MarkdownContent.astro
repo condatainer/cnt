@@ -1,0 +1,35 @@
+---
+// The page of a helper ends with the cards of the other helpers in its group.
+import { CardGrid } from '@astrojs/starlight/components';
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { getHelpers } from '../helpers';
+import HelperCard from './HelperCard.astro';
+
+const { id, data } = Astro.locals.starlightRoute.entry;
+const isHelper = id.startsWith('helpers/');
+const similar = isHelper
+	? (await getHelpers()).filter((helper) => helper.group === data.group && id !== `helpers/${helper.name}`)
+	: [];
+---
+
+<Default>
+	{
+		isHelper ? (
+			<div class="helper-page" style={data.color && `--helper-color: ${data.color}`}>
+				<slot />
+				{similar.length > 0 && (
+					<>
+						<h2 id="similar-helpers">Similar helpers</h2>
+						<CardGrid>
+							{similar.map((helper) => (
+								<HelperCard {...helper} />
+							))}
+						</CardGrid>
+					</>
+				)}
+			</div>
+		) : (
+			<slot />
+		)
+	}
+</Default>

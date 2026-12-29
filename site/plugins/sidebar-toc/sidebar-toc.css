@@ -1,0 +1,50 @@
+/* The mobile table-of-contents bar is not rendered, so no space is kept for it. */
+:root {
+	--sl-mobile-toc-height: 0rem;
+}
+
+/* The page's headings are in the left sidebar; the right column takes no space. */
+.right-sidebar-container {
+	display: none;
+}
+
+@media (min-width: 72rem) {
+	[data-has-sidebar][data-has-toc] .main-pane {
+		--sl-content-margin-inline: auto;
+		width: 100%;
+	}
+}
+
+/* The headings hang on a line under the icon of the page's entry. */
+ul.sidebar-toc {
+	list-style: none;
+	margin: 0.25rem 0 0.5rem 1.3rem;
+	padding: 0;
+	border-inline-start: 1px solid var(--sl-color-gray-5);
+}
+
+ul.sidebar-toc ul.sidebar-toc {
+	margin: 0;
+	padding-inline-start: 0.75rem;
+	border: 0;
+}
+
+.sidebar-toc a {
+	display: block;
+	margin-inline-start: -1px;
+	padding: 0.2rem 0.5rem 0.2rem 1rem;
+	border-inline-start: 2px solid transparent;
+	font-size: var(--sl-text-xs);
+	color: var(--sl-color-gray-3);
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.sidebar-toc a:hover {
+	color: var(--sl-color-white);
+}
+
+.sidebar-toc a.is-active {
+	border-color: var(--sl-color-accent);
+	color: var(--sl-color-text-accent);
+}

@@ -1,0 +1,25 @@
+---
+// A small tile for each helper, in the order of the groups.
+import { getHelpers, groups } from '../helpers';
+import HelperCard from './HelperCard.astro';
+
+const helpers = await getHelpers();
+---
+
+<div class="helper-tiles not-content">
+	{
+		groups.flatMap((group) =>
+			helpers
+				.filter((helper) => helper.group === group)
+				.map(({ name, href }) => <HelperCard name={name} href={href} group={group} />)
+		)
+	}
+</div>
+
+<style>
+	.helper-tiles {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+		gap: 1rem;
+	}
+</style>

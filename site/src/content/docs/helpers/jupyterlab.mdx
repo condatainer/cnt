@@ -1,0 +1,63 @@
+---
+title: jupyterlab
+description: Notebooks for Python, R and other languages, with your own Conda packages.
+group: Notebooks and R
+project: https://jupyter.org/
+color: '#F37626'
+---
+
+import { Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+[JupyterLab](https://jupyter.org/) runs notebooks, files that mix code, its results and your notes. This helper runs the JupyterLab in your own Conda environment, so your notebooks can use every package you install there.
+
+## Start it
+
+It needs an environment overlay with Python and JupyterLab in it, which you make once.
+
+<Tabs syncKey="start">
+<TabItem label="Dashboard">
+
+<Steps>
+
+1. Open the [dashboard](https://docs.condatainer.org/guides/helper/) and select **jupyterlab** on the **Start** tab. If it is not there, add it under **Manage**.
+2. Next to the environment overlay, click **New** and choose the **Python version**. Then click **Create & Use**, which also installs JupyterLab.
+3. Click **Start**, then **Open** on the **Jobs** tab.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Terminal">
+
+```bash
+condatainer helper add jupyterlab                             # Once
+condatainer overlay create env.img -- python=3.12 jupyterlab  # Once
+condatainer helper run jupyterlab -e env.img                  # Start it
+condatainer helper status jupyterlab                          # Show the link
+```
+
+`helper run` asks before it submits the job. Add `-h` to see every setting.
+
+</TabItem>
+</Tabs>
+
+The link opens JupyterLab directly, without a password or token. Only you can reach it.
+
+## Install packages
+
+In JupyterLab, open a terminal with **File > New > Terminal**. `mm` adds Conda packages to your environment overlay:
+
+```bash
+mm install numpy pandas matplotlib
+```
+
+To use a new version of a package that a notebook has already loaded, restart its kernel with **Kernel > Restart Kernel**.
+
+## Use R in a notebook
+
+Install R with its Jupyter kernel, the part that runs the code of a notebook:
+
+```bash
+mm install r-base r-irkernel
+```
+
+Reload the page. **R** is then among the choices for a new notebook.

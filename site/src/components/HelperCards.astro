@@ -1,0 +1,19 @@
+---
+// The cards of all helper pages, under the group named in each page's front matter.
+import { CardGrid } from '@astrojs/starlight/components';
+import { getHelpers, groups } from '../helpers';
+import HelperCard from './HelperCard.astro';
+
+const helpers = await getHelpers();
+---
+
+{
+	groups.map((group) => (
+		<>
+			<h2>{group}</h2>
+			<CardGrid>
+				{helpers.filter((helper) => helper.group === group).map((helper) => <HelperCard {...helper} />)}
+			</CardGrid>
+		</>
+	))
+}

@@ -1,0 +1,76 @@
+---
+title: xfce4
+description: A Linux desktop in your browser, with sound, for programs that open windows.
+group: Desktop apps
+project: https://www.xfce.org/
+color: '#2284F2'
+---
+
+import { Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+[XFCE](https://www.xfce.org/) is a Linux desktop with windows, a file manager and a terminal. Use this helper for a program that opens a window of its own and has no helper. For the genome browser IGV, use [`igv`](igv.mdx).
+
+## Start it
+
+<Tabs syncKey="start">
+<TabItem label="Dashboard">
+
+<Steps>
+
+1. Open the [dashboard](https://docs.condatainer.org/guides/helper/) and select **xfce4** on the **Start** tab. If it is not there, add it under **Manage**.
+2. Click **Start**, then **Open** on the **Jobs** tab.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Terminal">
+
+```bash
+condatainer helper add xfce4     # Once
+condatainer helper run xfce4     # Start it
+condatainer helper status xfce4  # Show the link
+```
+
+`helper run` asks before it submits the job. Add `-h` to see every setting.
+
+</TabItem>
+</Tabs>
+
+The link opens the desktop directly, with sound, and the desktop follows the size of your browser window.
+
+The link holds the password of the desktop, so do not share it.
+
+## Run a program
+
+Open a terminal on the desktop and type the name of the program. An environment overlay is optional. With one, you can run the programs in it, and add more with `mm install`.
+
+## Use a GPU
+
+A program that draws in 3D runs faster on a GPU. This needs VirtualGL, which sends the drawing to the GPU. Install it once:
+
+```bash
+condatainer create virtualgl
+```
+
+Ask for a GPU on the **Start** tab. In a terminal on the desktop, put `vglrun` before the command:
+
+```bash
+vglrun <program>
+```
+
+This has been tested with NVIDIA GPUs.
+
+## Where your files are
+
+The folders of the desktop, such as **Desktop**, **Documents** and **Downloads**, are together in `~/desktop-home/`. They count toward the quota of your home directory.
+
+The file `~/.config/user-dirs.dirs` says where each folder is. The first start writes it, and later starts keep it as it is. To use other folders, stop the desktop, create the new folders, and change the paths in the file:
+
+```bash title="~/.config/user-dirs.dirs"
+XDG_DOCUMENTS_DIR="/path/to/desktop-home/Documents"
+XDG_DOWNLOAD_DIR="/path/to/desktop-home/Downloads"
+```
+
+- If you have used another desktop on the cluster, the file may already be there. The folders it names are then used, such as `~/Documents`.
+- A folder that does not exist is replaced by your home directory, so create it first.
+- Many clusters delete old files from scratch, so choose a place that is kept.

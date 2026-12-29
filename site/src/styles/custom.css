@@ -1,0 +1,256 @@
+/* Theme colors from the logo: blue for the accent, green for tips. */
+:root {
+	--sl-color-accent-low: #0f2d45;
+	--sl-color-accent: #3084c3;
+	--sl-color-accent-high: #9ccbee;
+	--cnt-green-low: #1b2f17;
+	--cnt-green: #67ad4c;
+	--cnt-green-high: #a8d996;
+	/* Starlight's "white" is pure white: too bright for titles and aside text on a dark page. */
+	--sl-color-white: hsl(224, 14%, 88%);
+	--sl-color-gray-1: hsl(224, 12%, 82%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #d3e6f5;
+	--sl-color-accent: #2a73a8;
+	--sl-color-accent-high: #1c4f78;
+	--cnt-green-low: #dcefd3;
+	--cnt-green: #4a8a33;
+	--cnt-green-high: #2f5d1f;
+	--sl-color-white: hsl(224, 10%, 10%);
+	--sl-color-gray-1: hsl(224, 14%, 16%);
+}
+
+:root {
+	--sl-sidebar-pad-x: 0.75rem;
+	--sl-color-bg-sidebar: var(--sl-color-bg);
+	--sl-content-width: 53rem;
+	--sl-content-gap-y: 0.75rem;
+	--sl-text-h1: var(--sl-text-4xl);
+	--sl-text-h2: var(--sl-text-2xl);
+	--sl-text-h3: var(--sl-text-xl);
+	--sl-text-h4: var(--sl-text-lg);
+	--sl-text-h5: var(--sl-text-base);
+}
+
+/* Space above a heading that follows other content. */
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6, .sl-heading-wrapper) + .sl-heading-wrapper,
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
+	margin-top: 1em;
+}
+
+/* Thin, muted scrollbars for the page, the sidebar and wide content. The sidebar's
+   track is its own background, so the scrollbar strip matches the rest of it. */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: var(--sl-color-gray-5) transparent;
+}
+
+/* Less space above the sidebar's first entry. */
+.sidebar-content {
+	padding-top: 1.25rem;
+}
+
+/* The same space above and below the page title. */
+.content-panel {
+	padding-block: 1rem;
+}
+
+.content-panel h1 {
+	margin-top: 0;
+}
+
+.sidebar-pane {
+	scrollbar-color: var(--sl-color-gray-5) var(--sl-color-bg-sidebar);
+}
+
+/* Home page: the letters C, N and T of the title have the colors of the logo. */
+.cnt-green {
+	color: var(--cnt-green);
+}
+
+.cnt-blue {
+	color: var(--sl-color-accent);
+}
+
+/* Home page: feature cards numbered 01, 02, ... in the accent color. */
+.numbered-cards {
+	counter-reset: feature;
+}
+
+.numbered-cards .title::before {
+	content: counter(feature, decimal-leading-zero);
+	counter-increment: feature;
+	color: var(--sl-color-accent-high);
+	font-variant-numeric: tabular-nums;
+	margin-inline-end: 0.5rem;
+}
+
+/* Asides: a lighter background in the light theme and a darker one in the dark theme. */
+.starlight-aside--note {
+	--aside-hue: 205;
+	--sl-color-blue-low: var(--sl-color-accent-low);
+	--sl-color-blue: var(--sl-color-accent);
+	--sl-color-blue-high: var(--sl-color-accent-high);
+}
+
+.starlight-aside--tip {
+	--aside-hue: 103;
+	--sl-color-purple-low: var(--cnt-green-low);
+	--sl-color-purple: var(--cnt-green);
+	--sl-color-purple-high: var(--cnt-green-high);
+}
+
+.starlight-aside--caution {
+	--aside-hue: var(--sl-hue-orange);
+}
+
+.starlight-aside--danger {
+	--aside-hue: var(--sl-hue-red);
+}
+
+:root[data-theme='light'] .starlight-aside {
+	background-color: hsl(var(--aside-hue), 90%, 96%);
+}
+
+:root[data-theme='light'] .starlight-aside--tip {
+	background-color: hsl(var(--aside-hue), 60%, 97.5%);
+}
+
+:root[data-theme='dark'] .starlight-aside {
+	background-color: hsl(var(--aside-hue), 35%, 13%);
+}
+
+/* Links: a thin underline that is quieter than the text. A link on a code name is a tinted label instead. */
+.sl-markdown-content a:not(:where(.not-content *, .not-content)),
+.hero .tagline a {
+	color: var(--sl-color-text-accent);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+}
+
+.sl-markdown-content a:hover:not(:where(.not-content *, .not-content)),
+.hero .tagline a:hover {
+	color: var(--sl-color-text-accent);
+	text-decoration-color: currentColor;
+}
+
+.sl-markdown-content a:has(> code):not(:where(.not-content *)) {
+	text-decoration: none;
+}
+
+.sl-markdown-content a > code:not(:where(.not-content *)) {
+	background-color: color-mix(in srgb, var(--sl-color-accent) 14%, transparent);
+}
+
+.sl-markdown-content a:hover > code:not(:where(.not-content *)) {
+	background-color: color-mix(in srgb, var(--sl-color-accent) 26%, transparent);
+}
+
+.sl-markdown-content code:not(:where(.not-content *, pre *)) {
+	border-radius: 0.3rem;
+}
+
+/* Tables: a rounded frame with a tinted header row. */
+.sl-markdown-content table:not(:where(.not-content *)) {
+	width: fit-content;
+	max-width: 100%;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.6rem;
+}
+
+.sl-markdown-content :is(th, td, th:first-child, td:first-child, th:last-child, td:last-child):not(:where(.not-content *)) {
+	padding: 0.6rem 1rem;
+}
+
+.sl-markdown-content th:not(:where(.not-content *)) {
+	background-color: color-mix(in srgb, var(--sl-color-accent) 9%, transparent);
+}
+
+.sl-markdown-content tbody tr:last-child td:not(:where(.not-content *)) {
+	border-bottom: 0;
+}
+
+/* The page of a helper: no line under its header, a larger first paragraph, and marks in the color of the app. */
+.content-panel:has(.helper-header) + .content-panel {
+	border-top: 0;
+}
+
+.helper-page {
+	--color: var(--helper-color, var(--sl-color-accent));
+}
+
+.helper-page > p:first-of-type {
+	color: var(--sl-color-gray-2);
+	font-size: var(--sl-text-lg);
+}
+
+.helper-page h2::before {
+	content: '';
+	display: inline-block;
+	width: 0.3rem;
+	height: 1em;
+	margin-inline-end: 0.75rem;
+	border-radius: 1rem;
+	background: var(--color);
+	vertical-align: -0.125em;
+}
+
+.sl-markdown-content .helper-page * + :is(h2, .sl-heading-wrapper.level-h2):not(:where(.not-content *)) {
+	margin-top: 2.25rem;
+}
+
+.helper-page starlight-tabs {
+	display: block;
+	padding: 0.5rem 1.25rem 1.25rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.75rem;
+	background: color-mix(in srgb, var(--color) 4%, transparent);
+}
+
+/* Rounded corners for the boxes of the theme, as on the helper cards. */
+.sl-markdown-content .card {
+	border-radius: 0.6rem;
+}
+
+/* Home page: the icon of a recipe card is a tinted tile, blue for a kind of recipe and green for the last card, which asks for new ones. */
+.card-grid .card {
+	--color: var(--sl-color-accent);
+}
+
+.card-grid .card:last-child {
+	--color: var(--cnt-green);
+}
+
+.card-grid .card .icon {
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0.6rem;
+	border-color: color-mix(in srgb, var(--color) 35%, transparent);
+	border-radius: 0.7rem;
+	background-color: color-mix(in srgb, var(--color) 15%, transparent);
+	color: var(--color);
+}
+
+.starlight-aside {
+	border-radius: 0.3rem 0.6rem 0.6rem 0.3rem;
+}
+
+/* Title bar: the page shows through it, and its lower edge has the colors of the logo. */
+.page > header.header {
+	border-bottom: 0;
+	background: color-mix(in srgb, var(--sl-color-bg) 82%, transparent);
+	backdrop-filter: blur(12px);
+}
+
+.page > header.header::after {
+	content: '';
+	position: absolute;
+	inset: auto 0 0;
+	height: 2px;
+	background: linear-gradient(90deg, #67ad4c, #3084c3 45%, transparent);
+	opacity: 0.7;
+}

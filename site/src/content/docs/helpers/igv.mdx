@@ -1,0 +1,49 @@
+---
+title: igv
+description: The genome browser IGV, for looking at alignments, variants and other tracks.
+group: Desktop apps
+project: https://igv.org/
+color: '#4C97A8'
+---
+
+import { Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+[IGV](https://igv.org/), the Integrative Genomics Viewer, shows alignments, variants and other tracks along a genome. This helper runs the desktop version of IGV on a compute node, so it opens the files on the cluster and you do not copy them to your computer.
+
+## Start it
+
+<Tabs syncKey="start">
+<TabItem label="Dashboard">
+
+<Steps>
+
+1. Open the [dashboard](https://docs.condatainer.org/guides/helper/) and select **igv** on the **Start** tab. If it is not there, add it under **Manage**.
+2. Choose the **IGV version**, or keep the newest one.
+3. Click **Start**, then **Open** on the **Jobs** tab.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Terminal">
+
+```bash
+condatainer helper add igv     # Once
+condatainer helper run igv     # Start it
+condatainer helper status igv  # Show the link
+```
+
+`helper run` asks before it submits the job. Add `-h` to see every setting.
+
+</TabItem>
+</Tabs>
+
+The link opens a desktop in your browser, and IGV starts on it by itself. The link holds the password of the desktop, so do not share it.
+
+- If you close IGV, open a terminal on the desktop and type `igv`.
+- For large files, ask for more memory on the **Start** tab.
+
+## Open your files
+
+Use **File > Load from File** in IGV. A BAM file needs its index, the `.bai` file, in the same folder.
+
+The folders of the desktop, such as **Documents** and **Downloads**, are in `~/desktop-home/`. To use other folders, see [Where your files are](xfce4.mdx#where-your-files-are).

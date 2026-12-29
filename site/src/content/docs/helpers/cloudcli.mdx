@@ -1,0 +1,53 @@
+---
+title: cloudcli
+description: A web page for AI coding agents such as Claude Code and Codex, for your browser or phone.
+group: AI agents
+project: https://github.com/siteboon/claudecodeui
+---
+
+import { Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+[CloudCLI](https://github.com/siteboon/claudecodeui) shows coding agents, such as Claude Code and Codex, on a web page: you chat with an agent, see the files it changes and go back to earlier sessions. The agent itself runs on the compute node, in your folders.
+
+## Before the first start
+
+CloudCLI needs at least one agent. Install one, then run it once in a terminal to sign in:
+
+```bash
+condatainer create claude-code
+condatainer exec -o claude-code claude
+```
+
+The helper finds these agents when they are installed: `claude-code`, `codex`, `cursor-agent` and `opencode1`.
+
+## Start it
+
+<Tabs syncKey="start">
+<TabItem label="Dashboard">
+
+<Steps>
+
+1. Open the [dashboard](https://docs.condatainer.org/guides/helper/) and select **cloudcli** on the **Start** tab. If it is not there, add it under **Manage**.
+2. Click **Start**, then **Open** on the **Jobs** tab.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Terminal">
+
+```bash
+condatainer helper add cloudcli     # Once
+condatainer helper run cloudcli     # Start it
+condatainer helper status cloudcli  # Show the link
+```
+
+`helper run` asks before it submits the job. Add `-h` to see every setting.
+
+</TabItem>
+</Tabs>
+
+At the first visit, CloudCLI asks you to create an account. Do it right away, because until then anyone who can reach the page can create it. The account is only for CloudCLI, and is kept in `~/.cloudcli/` in your home directory.
+
+## If you cannot log in
+
+The **Messages** of the run say how to remove the account. Your next visit then creates a new one.

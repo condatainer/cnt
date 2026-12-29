@@ -1,0 +1,61 @@
+---
+title: vscode-server
+description: Microsoft's VS Code in your browser, with its full marketplace, including Pylance and Copilot.
+group: Code editors
+project: https://code.visualstudio.com/
+color: '#0098FF'
+---
+
+import { Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+This helper runs the [VS Code](https://code.visualstudio.com/) that Microsoft makes, in your browser. It can use every extension of the Visual Studio Marketplace, including Pylance and Copilot. [`code-server`](code-server.mdx) is the open-source alternative, and its page compares the two.
+
+By starting it, you accept the [license of the VS Code server](https://aka.ms/vscode-server-license).
+
+## Start it
+
+<Tabs syncKey="start">
+<TabItem label="Dashboard">
+
+<Steps>
+
+1. Open the [dashboard](https://docs.condatainer.org/guides/helper/) and select **vscode-server** on the **Start** tab. If it is not there, add it under **Manage**.
+2. Set the **Working directory**, the folder the editor opens.
+3. Click **Start**, then **Open** on the **Jobs** tab.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Terminal">
+
+```bash
+condatainer helper add vscode-server     # Once
+condatainer helper run vscode-server     # Start it
+condatainer helper status vscode-server  # Show the link
+```
+
+`helper run` asks before it submits the job. Add `-h` to see every setting.
+
+</TabItem>
+</Tabs>
+
+The first start downloads VS Code. The page reloads by itself until the download is done, and then shows the editor. Later starts use the downloaded copy, and update it when there is a new version.
+
+An environment overlay is optional. With one, the terminal and the extensions can use its programs. Python is then at `/cnt_env/bin/python`: pick it with **Python: Select Interpreter** in the Command Palette.
+
+## Where it keeps its files
+
+VS Code and its extensions are kept in one folder, so they are there at every start:
+
+- `$SCRATCH/.vscode`, when your cluster sets `$SCRATCH`
+- `~/.vscode` in your home directory otherwise
+
+:::note[Many small files]
+Each version of VS Code is about 5,000 files, and older versions stay after an update. Extensions add more. Many clusters limit the number of files in your home directory (the **inode** quota), and VS Code can use up a large part of it.
+
+- Count the files with `find ~/.vscode | wc -l`.
+- To remove the downloaded versions, stop the helper and delete `~/.vscode/cli/serve-web`. The next start downloads the current version, and your extensions stay.
+- If the limit is low, set **code_dir** to a folder with more room, or use [`code-server`](code-server.mdx), which comes in one file.
+:::
+
+To use another folder, set **code_dir** on the **Start** tab. If your cluster deletes old files from scratch, the next start downloads VS Code again, but you have to install your extensions again.

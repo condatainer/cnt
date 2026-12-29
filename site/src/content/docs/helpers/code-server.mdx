@@ -1,0 +1,62 @@
+---
+title: code-server
+description: A code editor in your browser, built on the open-source part of VS Code. Quick to start.
+group: Code editors
+project: https://github.com/coder/code-server
+---
+
+import { Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+[code-server](https://github.com/coder/code-server) is VS Code for the browser, made from its open-source part. It comes ready in an overlay, so there is nothing to download when it starts.
+
+It cannot use extensions that Microsoft allows only in its own VS Code, such as Pylance and Copilot. If you need one of them, use [`vscode-server`](vscode-server.mdx):
+
+| | `code-server` | [`vscode-server`](vscode-server.mdx) |
+|---|---|---|
+| Extensions come from | Open VSX, an open marketplace | The Visual Studio Marketplace |
+| Pylance, Copilot | No | Yes |
+| The editor itself | In an overlay, the same version until you update the overlay | Downloaded to your own folder, updated at each start |
+
+## Start it
+
+<Tabs syncKey="start">
+<TabItem label="Dashboard">
+
+<Steps>
+
+1. Open the [dashboard](https://docs.condatainer.org/guides/helper/) and select **code-server** on the **Start** tab. If it is not there, add it under **Manage**.
+2. Set the **Working directory**, the folder the editor opens.
+3. Click **Start**, then **Open** on the **Jobs** tab.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Terminal">
+
+```bash
+condatainer helper add code-server     # Once
+condatainer helper run code-server     # Start it
+condatainer helper status code-server  # Show the link
+```
+
+`helper run` asks before it submits the job. Add `-h` to see every setting.
+
+</TabItem>
+</Tabs>
+
+An environment overlay is optional. With one, the terminal and the extensions can use its programs. Python is then at `/cnt_env/bin/python`: pick it with **Python: Select Interpreter** in the Command Palette.
+
+## Where it keeps its files
+
+Extensions and settings are in `~/.local/share/code-server/` in your home directory, so they are there at every start.
+
+:::note[Many small files]
+The editor itself is one file, but extensions can add thousands of small files. Many clusters limit the number of files in your home directory (the **inode** quota).
+
+- Count the files with `find ~/.local/share/code-server | wc -l`.
+- To free some, uninstall the extensions you do not use in the **Extensions** view.
+:::
+
+## If it does not start
+
+code-server stops when it cannot start within 10 seconds, which happens when the file system is slow. The job log then says `timed out`. Start it again later.
