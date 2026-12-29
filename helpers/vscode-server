@@ -1,4 +1,5 @@
 #!/bin/bash
+#MIN_VERSION: 0.4.0
 #DESC: VS Code Server
 #URL_MODE: base
 
@@ -6,10 +7,7 @@
 #MEM: 16G
 #TIME: 12:00:00
 
-#PARAM: token    export=TOKEN optional=true desc='Connection token (auto-generated if empty)'
 #PARAM: code_dir export=CODE_DIR optional=true desc='Directory for the VS Code CLI and server (default: $SCRATCH/.vscode, else ~/.vscode)'
-
-TOKEN="${TOKEN:-$(openssl rand -hex 8 2>/dev/null || echo "$(date +%s)$RANDOM")}"
 
 # The VS Code CLI and server live under CODE_DIR so they persist across jobs.
 # Default: scratch when it is set and writable, else the home directory.
@@ -52,41 +50,35 @@ else
     esac
 fi
 
-# The token goes in a private file, so it is not in the process arguments other users can see.
-( umask 077; printf '%s' "$TOKEN" > "$CNT_HELPER_TMPDIR/vscode-token" )
-
-"$CODE_BIN" serve-web \
-    --connection-token-file "$CNT_HELPER_TMPDIR/vscode-token" \
-    --host "${CNT_HELPER_BIND_ADDR:-127.0.0.1}" \
-    --port "$CNT_HELPER_PORT" \
-    ${CNT_HELPER_BASE_PATH:+--server-base-path "$CNT_HELPER_BASE_PATH"} \
-    --server-data-dir "$CODE_DIR/server" \
-    --accept-server-license-terms &
-PID=$!
+# serve-web starts a second server on a socket of its own in $TMPDIR, with no token.
+# It must be in a folder that only the user can open. A socket path holds 107 bytes at most.
+_private_tmp="$CNT_HELPER_TMPDIR"
+if [ "${#_private_tmp}" -gt 65 ]; then
+    _private_tmp=$(mktemp -d /tmp/cnt-XXXXXX) || exit 1
+    trap 'rm -rf "$_private_tmp"' EXIT
+fi
 
 # serve-web downloads the server on its first request and answers 202 until it is done.
-# Make that request now, so the first page load is the editor and not the wait page.
-_told=0
-for _ in $(seq 1 90); do
-    kill -0 "$PID" 2>/dev/null || exit 1
-    _code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 \
-        "http://127.0.0.1:${CNT_HELPER_PORT}${CNT_HELPER_BASE_PATH:-}/?tkn=${TOKEN}" 2>/dev/null || true)
-    case "$_code" in
-        000) ;;
-        202)
-            if [ "$_told" = 0 ]; then
-                echo "Downloading the VS Code server..."
-                _told=1
-            fi
-            ;;
-        *) break ;;
-    esac
-    sleep 2
-done
+# Make that request now, so the download starts before the page is opened.
+_socket="$CNT_HELPER_TMPDIR/vscode.sock"
+(
+    for _ in $(seq 1 60); do
+        _code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 --unix-socket "$_socket" \
+            "http://127.0.0.1${CNT_HELPER_BASE_PATH:-}/" 2>/dev/null || true)
+        [ "$_code" = 000 ] || break
+        sleep 1
+    done
+    [ "$_code" = 202 ] && echo "Downloading the VS Code server..."
+) &
 
-condatainer _helper ready \
-    --port "$CNT_HELPER_PORT" \
-    --pid "$PID" \
-    --url-path "?tkn=${TOKEN}&folder=${CNT_HELPER_CWD}"
-
-wait $PID
+# Only the user can open the socket, so VS Code needs no token.
+condatainer _helper gate \
+    --socket "$_socket" \
+    --url-path "?folder=${CNT_HELPER_CWD}" \
+    -- \
+    env TMPDIR="$_private_tmp" "$CODE_BIN" serve-web \
+    --socket-path "$_socket" \
+    --without-connection-token \
+    ${CNT_HELPER_BASE_PATH:+--server-base-path "$CNT_HELPER_BASE_PATH"} \
+    --server-data-dir "$CODE_DIR/server" \
+    --accept-server-license-terms

@@ -1,4 +1,5 @@
 #!/bin/bash
+#MIN_VERSION: 0.4.0
 #DESC: code-server (open-source VS Code, browser-based)
 #URL_MODE: strip
 
@@ -8,36 +9,25 @@
 
 #DEP: code-server
 
-#PARAM: password export=PASSWORD optional=true desc='Password for authentication (empty for no auth)'
-
 condatainer _helper message \
     "code-server cannot use Microsoft proprietary extensions such as Pylance or Copilot. Use vscode-server if you need them."
 
-if [ -n "${PASSWORD:-}" ]; then
-    condatainer _helper message "Password: \`${PASSWORD}\`"
-    export PASSWORD
-    AUTH_OPTS="--auth password"
-else
-    AUTH_OPTS="--auth none"
-fi
-
-code-server \
+# Only the user can open the socket, so code-server needs no password.
+condatainer _helper gate \
+    --url-path "?folder=${CNT_HELPER_CWD}" \
+    -- \
+    code-server \
     --disable-update-check \
-    --bind-addr "${CNT_HELPER_BIND_ADDR:-127.0.0.1}:${CNT_HELPER_PORT}" \
+    --socket {socket} --socket-mode 600 \
     ${CNT_HELPER_BASE_PATH:+--abs-proxy-base-path "$CNT_HELPER_BASE_PATH"} \
-    $AUTH_OPTS \
-    "${CNT_HELPER_CWD:-.}" &
-PID=$!
+    --auth none \
+    "${CNT_HELPER_CWD:-.}"
+_exit=$?
 
 # code-server's parent process gives its child a fixed 10s to start, so a slow
 # file system makes it exit with "timed out".
-if ! condatainer _helper ready \
-    --port "$CNT_HELPER_PORT" \
-    --pid "$PID" \
-    --url-path "?folder=${CNT_HELPER_CWD}"; then
+if [ "$_exit" -ne 0 ] && [ "$SECONDS" -lt 60 ]; then
     condatainer _helper message --level error \
         "code-server exited while starting. If the log says \"timed out\", the file system was too slow for its 10s start limit; resubmit later."
-    exit 1
 fi
-
-wait $PID
+exit "$_exit"

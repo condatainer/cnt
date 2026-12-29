@@ -1,4 +1,5 @@
 #!/bin/bash
+#MIN_VERSION: 0.4.0
 #DESC: RStudio Server (with Conda R)
 #URL_MODE: strip
 
@@ -10,8 +11,6 @@
 #DEP: rstudio-server
 
 #ENV_PACKAGE: r-base pin=true prompt='R version'
-
-#PARAM: password export=PASSWORD optional=true desc='Password for authentication (empty for no auth)'
 
 # All per-instance runtime files live under $CNT_HELPER_STATE_DIR (per-job-id, NFS-visible).
 mkdir -p "$CNT_HELPER_STATE_DIR"
@@ -71,36 +70,18 @@ if [ ! -d "$CNT_HELPER_CWD/.Rproj.user" ]; then
     condatainer _helper message "Open project: \`.rs.api.openProject(\"${CNT_HELPER_CWD}\")\`"
 fi
 
-if [ -n "${PASSWORD:-}" ]; then
-    condatainer _helper message "Password: \`${PASSWORD}\`"
-    cat > "$CNT_HELPER_STATE_DIR/auth" <<EOF
-#!/bin/bash
-# RStudio passes username as \$1 and password via stdin.
-read _pass
-[ "\$_pass" = "${PASSWORD}" ] && exit 0 || exit 1
-EOF
-    chmod +x "$CNT_HELPER_STATE_DIR/auth"
-    _AUTH_OPTS="--auth-none=0 --auth-pam-helper-path=$CNT_HELPER_STATE_DIR/auth --auth-timeout-minutes=0"
-else
-    _AUTH_OPTS="--auth-none=1 --auth-timeout-minutes=0"
-fi
-
-/usr/lib/rstudio-server/bin/rserver \
+# Only the user can open the socket, so RStudio needs no password.
+condatainer _helper gate -- \
+    /usr/lib/rstudio-server/bin/rserver \
     --server-user "$(whoami)" \
     --server-daemonize=0 \
     --server-data-dir="$CNT_HELPER_TMPDIR" \
-    --www-address="${CNT_HELPER_BIND_ADDR:-127.0.0.1}" \
-    --www-port="$CNT_HELPER_PORT" \
+    --www-socket={socket} \
     ${CNT_HELPER_BASE_PATH:+--www-root-path="$CNT_HELPER_BASE_PATH"} \
     --rsession-which-r=/cnt_env/bin/R \
     --rsession-ld-library-path=/cnt_env/lib \
     --rsession-path="$CNT_HELPER_STATE_DIR/rsession.sh" \
     --database-config-file="$CNT_HELPER_STATE_DIR/database.conf" \
     --rsession-config-file="$CNT_HELPER_STATE_DIR/rsession.conf" \
-    $_AUTH_OPTS &
-PID=$!
-
-condatainer _helper ready \
-    --port "$CNT_HELPER_PORT"
-
-wait $PID
+    --auth-none=1 \
+    --auth-timeout-minutes=0

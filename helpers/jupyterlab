@@ -1,4 +1,5 @@
 #!/bin/bash
+#MIN_VERSION: 0.4.0
 #DESC: Jupyter Lab
 #URL_MODE: base
 
@@ -9,27 +10,15 @@
 #ENV_PACKAGE: python     prompt='Python version'
 #ENV_PACKAGE: jupyterlab min=3
 
-TOKEN=$(python3 -c "import secrets; print(secrets.token_hex(8))" 2>/dev/null \
-    || openssl rand -hex 8 2>/dev/null \
-    || echo "$(date +%s)$RANDOM")
-
-# The token goes in the environment, so it is not in the process arguments other users can see.
-export JUPYTER_TOKEN="$TOKEN"
 # Runtime files (connection files, cookie secret) on node-local storage.
 export JUPYTER_RUNTIME_DIR="$CNT_HELPER_TMPDIR/jupyter-runtime"
 mkdir -p "$JUPYTER_RUNTIME_DIR"
 
-jupyter-lab \
+# Only the user can open the socket, so JupyterLab needs no token.
+condatainer _helper gate -- \
+    jupyter-lab \
     --no-browser \
-    --ip="${CNT_HELPER_BIND_ADDR:-127.0.0.1}" \
-    --port "$CNT_HELPER_PORT" \
+    --ServerApp.sock={socket} \
+    --ServerApp.token= \
     ${CNT_HELPER_BASE_PATH:+--ServerApp.base_url="$CNT_HELPER_BASE_PATH/"} \
-    ${CNT_HELPER_BIND_ALL:+--ServerApp.allow_remote_access=True} &
-PID=$!
-
-condatainer _helper ready \
-    --port "$CNT_HELPER_PORT" \
-    --pid "$PID" \
-    --url-path "?token=$TOKEN"
-
-wait $PID
+    ${CNT_HELPER_BIND_ALL:+--ServerApp.allow_remote_access=True}

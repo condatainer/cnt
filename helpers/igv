@@ -1,4 +1,5 @@
 #!/bin/bash
+#MIN_VERSION: 0.4.0
 #DESC: Integrative Genomics Viewer (VNC)
 #URL_MODE: strip
 
@@ -140,9 +141,9 @@ AUTH_TOKEN="$VIEWER_TOKEN" cnt-vnc-viewer \
 VIEWER_PID=$!
 
 igv &
-condatainer _helper ready \
-    --port "$CNT_HELPER_PORT" \
-    --url-path "?autoconnect=true&scale=remote-resize&password=${VNC_PASSWD}&token=${VIEWER_TOKEN}"
+# The link holds both secrets, so it goes in the environment too.
+CNT_HELPER_URL_PATH="?autoconnect=true&scale=remote-resize&password=${VNC_PASSWD}&token=${VIEWER_TOKEN}" \
+    condatainer _helper ready --port "$CNT_HELPER_PORT"
 
 wait "$VIEWER_PID"
 cleanup
