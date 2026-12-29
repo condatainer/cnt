@@ -1,9 +1,10 @@
 #!/bin/bash
+#MIN_VERSION: 0.4.0
 #DESC: GENCODE M{{gencode_version}} GRCm39 transcript sequences FASTA
 #URL: https://www.gencodegenes.org/mouse/
 #TARGET: grcm39/transcript/gencode/M{{gencode_version}}
 
-#PH: gencode_version sort=down values=39-26
+#PH: gencode_version sort=down values=39..26
 
 #INPUT: transcripts arch=noarch url=https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M{{gencode_version}}/gencode.vM{{gencode_version}}.transcripts.fa.gz
 

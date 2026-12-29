@@ -1,9 +1,10 @@
 #!/bin/bash
+#MIN_VERSION: 0.4.0
 #DESC: GENCODE {{gencode_version}} GRCh38 transcript sequences FASTA
 #URL: https://www.gencodegenes.org/human/
 #TARGET: grch38/transcript/gencode/{{gencode_version}}
 
-#PH: gencode_version sort=down values=50-23
+#PH: gencode_version sort=down values=50..23
 
 #INPUT: transcripts arch=noarch url=https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_{{gencode_version}}/gencode.v{{gencode_version}}.transcripts.fa.gz
 
