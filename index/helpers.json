@@ -12,6 +12,12 @@
       "path": "helpers/code-server",
       "sha256": "1e7b07f22b4217f66d565adcfab92cefca36eafbb4541deaa75e72e962505099"
     },
+    "cytoscape": {
+      "description": "Cytoscape network visualization platform (VNC)",
+      "min_version": "0.4.0",
+      "path": "helpers/cytoscape",
+      "sha256": "16b030e4e4befba9b0291844b71ddb47f4836b131394b4e62828bf6fd07ab856"
+    },
     "igv": {
       "description": "Integrative Genomics Viewer (VNC)",
       "min_version": "0.4.0",

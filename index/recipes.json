@@ -70,6 +70,16 @@
       "target_template": "cursor-agent/{{version}}",
       "url": "https://cursor.com/cli"
     },
+    "cytoscape-template": {
+      "arch": ["amd64"],
+      "description": "Cytoscape {{version}}, a network visualization desktop app",
+      "path": "recipes/cytoscape-template",
+      "ph": {
+        "version": [{"values": ["3.10.5", "3.10.4", "3.10.3", "3.10.2", "3.10.1", "3.10.0"]}]
+      },
+      "target_template": "cytoscape/{{version}}",
+      "url": "https://cytoscape.org"
+    },
     "grch38/genome/gencode": {
       "arch": ["noarch"],
       "deps": ["samtools/1 min=1.10"],
