@@ -57,6 +57,10 @@ From: ubuntu:24.04
     # libreoffice: Writer, Calc, Impress, Draw, Math and Base, with Java for Base
     # libreoffice-gtk3: GTK look and file dialogs in XFCE
     apt-get -y install libreoffice libreoffice-gtk3
+    # On a GPU node, Apptainer puts the system library folders in LD_LIBRARY_PATH,
+    # and LibreOffice then misses its own. Its start script reads this file.
+    echo 'export LD_LIBRARY_PATH="/usr/lib/libreoffice/program${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"' \
+        > /usr/lib/libreoffice/program/ooenv
 
     # Fonts
     # fonts-noto-cjk: Chinese, Japanese and Korean
