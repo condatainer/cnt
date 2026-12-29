@@ -22,9 +22,11 @@ _port_open() {
 }
 
 # 1. XDG user folders under one directory, so $HOME does not fill with Desktop, Documents, etc.
-DESKTOP_HOME="$HOME/desktop-home"
-mkdir -p "$HOME/.config"
-cat > "$HOME/.config/user-dirs.dirs" <<EOT
+# A file that is already there is kept, with the folders it names.
+if [ ! -e "$HOME/.config/user-dirs.dirs" ]; then
+    DESKTOP_HOME="$HOME/desktop-home"
+    mkdir -p "$HOME/.config" "$DESKTOP_HOME"/{Desktop,Documents,Downloads,Music,Pictures,Public,Templates,Videos}
+    cat > "$HOME/.config/user-dirs.dirs" <<EOT
 XDG_DESKTOP_DIR="$DESKTOP_HOME/Desktop"
 XDG_DOCUMENTS_DIR="$DESKTOP_HOME/Documents"
 XDG_DOWNLOAD_DIR="$DESKTOP_HOME/Downloads"
@@ -34,7 +36,7 @@ XDG_PUBLICSHARE_DIR="$DESKTOP_HOME/Public"
 XDG_TEMPLATES_DIR="$DESKTOP_HOME/Templates"
 XDG_VIDEOS_DIR="$DESKTOP_HOME/Videos"
 EOT
-mkdir -p "$DESKTOP_HOME"/{Desktop,Documents,Downloads,Music,Pictures,Public,Templates,Videos}
+fi
 
 # 2. xstartup — per-id in state dir.
 cat > "$CNT_HELPER_STATE_DIR/xstartup" <<'EOF'
