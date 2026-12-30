@@ -65,7 +65,7 @@
       "description": "Cursor Agent {{version}}, Cursor's coding agent for the terminal",
       "path": "recipes/cursor-agent-template",
       "ph": {
-        "version": [{"values": ["2026.12.23-045d656", "2026.12.15-99da7c2"]}]
+        "version": [{"values": ["2026.12.29-c9d2c23", "2026.12.23-045d656", "2026.12.15-99da7c2"]}]
       },
       "target_template": "cursor-agent/{{version}}",
       "url": "https://cursor.com/cli"
