@@ -1,0 +1,32 @@
+#DESC: Ubuntu 24.04 compilers, build tools and common libraries
+#URL: https://packages.ubuntu.com/noble/build-essential
+
+Bootstrap: docker
+From: ubuntu:24.04
+
+%post
+    # Avoid interactive prompts
+    export DEBIAN_FRONTEND=noninteractive
+
+    # A root-mapped build has one uid, so apt cannot drop to its _apt user.
+    echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99-no-sandbox
+
+    # clang, libclang-dev: Rust crates that read C headers at build time
+    # lib*-dev: what most source builds and native pip, npm and cargo packages link to
+    apt-get update
+    apt-get install -y \
+        build-essential gfortran clang libclang-dev \
+        make cmake ninja-build meson autoconf automake libtool pkg-config patch nasm \
+        git curl wget ca-certificates \
+        libssl-dev libcurl4-openssl-dev \
+        zlib1g-dev libbz2-dev liblzma-dev libzstd-dev liblz4-dev \
+        libsqlite3-dev libffi-dev libxml2-dev libncurses-dev libreadline-dev
+
+    apt-get clean
+    rm -rf /var/lib/apt/lists/*
+    rm -f /etc/apt/apt.conf.d/99-no-sandbox
+
+%test
+    gcc --version
+    cmake --version
+    pkg-config --exists openssl zlib libcurl sqlite3
