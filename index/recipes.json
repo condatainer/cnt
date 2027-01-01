@@ -35,7 +35,7 @@
       "description": "cnt-vnc-viewer {{version}}, a browser VNC client with audio and clipboard",
       "path": "recipes/cnt-vnc-viewer-template",
       "ph": {
-        "version": [{"values": ["0.1.1", "0.1.0"]}]
+        "version": [{"values": ["0.1.2", "0.1.1", "0.1.0"]}]
       },
       "target_template": "cnt-vnc-viewer/{{version}}",
       "url": "https://github.com/condatainer/cnt-vnc-viewer"
