@@ -12,17 +12,6 @@
 Bootstrap: docker
 From: ubuntu:24.04
 
-%labels
-    Description "Ubuntu24 with VirtualGL {{version}}"
-
-%environment
-    export LC_ALL=C.UTF-8
-    export LANG=C.UTF-8
-    export PS1='CNT \w> '
-
-%runscript
-    exec /bin/bash "$@"
-
 %post
     # Avoid interactive prompts
     export DEBIAN_FRONTEND=noninteractive
@@ -30,10 +19,16 @@ From: ubuntu:24.04
     # A root-mapped build has one uid, so apt cannot drop to its _apt user.
     echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99-no-sandbox
 
-    # apt installs the deb's dependencies; vglrun lands in /opt/VirtualGL.
-    apt-get -y update && apt-get -y install "$CNT_BUILD_INPUT_deb"
+    apt-get update
 
-    apt-get clean && rm -rf /var/lib/apt/lists/*
+    # apt installs the deb's dependencies; vglrun lands in /opt/VirtualGL.
+    apt-get -y install "$CNT_BUILD_INPUT_deb"
+
+    apt-get clean
+    rm -rf /var/lib/apt/lists/*
     rm -f /etc/apt/apt.conf.d/99-no-sandbox
 
     echo 'export PATH="$PATH:/opt/VirtualGL/bin"' >> "$CNT_BUILD_ACTIVATE_SCRIPT"
+
+%test
+    test -x /opt/VirtualGL/bin/vglrun
