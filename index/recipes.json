@@ -256,6 +256,11 @@
       "path": "recipes/ubuntu24/base.def",
       "url": "https://hub.docker.com/_/ubuntu"
     },
+    "ubuntu24/build-essential": {
+      "description": "Ubuntu 24.04 compilers, build tools and common libraries",
+      "path": "recipes/ubuntu24/build-essential.def",
+      "url": "https://packages.ubuntu.com/noble/build-essential"
+    },
     "ubuntu24/r-build-essential": {
       "description": "Ubuntu 24.04 compilers, build tools and system libraries for R",
       "path": "recipes/ubuntu24/r-build-essential.def"
