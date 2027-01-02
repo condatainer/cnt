@@ -1,0 +1,23 @@
+#!/bin/bash
+#DESC: Combined GRCh38 and GRCm39 genome FASTA for xenografts, with GENCODE sequence names prefixed GRCh38_ and GRCm39_
+#URL: https://www.gencodegenes.org/
+
+#DEP: samtools/1 min=1.10
+#INPUT: human arch=noarch url=https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_49/GRCh38.primary_assembly.genome.fa.gz
+#INPUT: mouse arch=noarch url=https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M39/GRCm39.primary_assembly.genome.fa.gz
+
+#ENV: GENOME_FASTA value={prefix}/GRCh38_GRCm39.primary_assembly.genome.fa desc='Combined GRCh38 and GRCm39 genome FASTA, with GENCODE sequence names prefixed GRCh38_ and GRCm39_'
+
+# Each genome FASTA is the same in every GENCODE release, human from 22 on and mouse from M26 on.
+# The releases only record when this recipe was written.
+cd "$CNT_BUILD_PREFIX"
+
+echo "Merging the genomes with prefixed sequence names" >&2
+pigz -dc -p "${NCPU:-4}" "$CNT_BUILD_INPUT_human" | sed 's/^>/>GRCh38_/' > GRCh38_GRCm39.primary_assembly.genome.fa
+pigz -dc -p "${NCPU:-4}" "$CNT_BUILD_INPUT_mouse" | sed 's/^>/>GRCm39_/' >> GRCh38_GRCm39.primary_assembly.genome.fa
+
+echo "Indexing with samtools faidx" >&2
+samtools faidx GRCh38_GRCm39.primary_assembly.genome.fa
+
+echo "Writing the sequence dictionary with samtools dict" >&2
+samtools dict -o GRCh38_GRCm39.primary_assembly.genome.dict GRCh38_GRCm39.primary_assembly.genome.fa
