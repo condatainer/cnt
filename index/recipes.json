@@ -257,16 +257,17 @@
       "url": "https://hub.docker.com/_/ubuntu"
     },
     "ubuntu24/build-essential": {
-      "description": "Ubuntu 24.04 compilers, build tools and common libraries",
+      "description": "Compilers, build tools and common libraries on Ubuntu 24.04",
       "path": "recipes/ubuntu24/build-essential.def",
       "url": "https://packages.ubuntu.com/noble/build-essential"
     },
     "ubuntu24/r-build-essential": {
-      "description": "Ubuntu 24.04 compilers, build tools and system libraries for R",
-      "path": "recipes/ubuntu24/r-build-essential.def"
+      "description": "Compilers, build tools and system libraries for R on Ubuntu 24.04",
+      "path": "recipes/ubuntu24/r-build-essential.def",
+      "url": "https://packagemanager.posit.co/client/#/repos/cran/setup"
     },
     "ubuntu24/r-template": {
-      "description": "R {{version}} on Ubuntu 24.04 (noble)",
+      "description": "R {{version}} on Ubuntu 24.04",
       "path": "recipes/ubuntu24/r-template.def",
       "ph": {
         "version": [{"values": ["4.6.1", "4.6.0", "4.5.3", "4.5.2", "4.5.1", "4.5.0", "4.4.3", "4.4.2", "4.4.1", "4.4.0", "4.3.3", "4.3.2", "4.3.1", "4.3.0", "4.2.3", "4.2.2", "4.2.1", "4.2.0", "4.1.3", "4.1.2", "4.1.1", "4.1.0", "4.0.5", "4.0.4", "4.0.3", "4.0.2", "4.0.1", "4.0.0", "3.6.3", "3.6.2", "3.6.1", "3.6.0", "3.5.3", "3.4.4", "3.3.3", "3.2.5", "3.1.3"]}]
