@@ -80,6 +80,27 @@
       "target_template": "cytoscape/{{version}}",
       "url": "https://cytoscape.org"
     },
+    "grch38/bowtie2/ucsc_no_alt": {
+      "deps": ["bowtie2/2 min=2.3.0", "grch38/genome/ucsc_no_alt"],
+      "description": "Bowtie 2 index of the GRCh38 no-ALT analysis set with UCSC sequence names",
+      "env": ["BOWTIE2_PREFIX"],
+      "path": "recipes/grch38/bowtie2/ucsc_no_alt",
+      "url": "https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml"
+    },
+    "grch38/bwa-mem2/ucsc_no_alt": {
+      "deps": ["bwa-mem2/2 min=2.1", "grch38/genome/ucsc_no_alt"],
+      "description": "BWA-MEM2 index of the GRCh38 no-ALT analysis set with UCSC sequence names",
+      "env": ["BWA_MEM2_PREFIX"],
+      "path": "recipes/grch38/bwa-mem2/ucsc_no_alt",
+      "url": "https://github.com/bwa-mem2/bwa-mem2"
+    },
+    "grch38/bwa/ucsc_no_alt": {
+      "deps": ["bwa/0 min=0.7.17", "grch38/genome/ucsc_no_alt"],
+      "description": "BWA index of the GRCh38 no-ALT analysis set with UCSC sequence names",
+      "env": ["BWA_PREFIX"],
+      "path": "recipes/grch38/bwa/ucsc_no_alt",
+      "url": "https://github.com/lh3/bwa"
+    },
     "grch38/genome/gencode": {
       "arch": ["noarch"],
       "deps": ["samtools/1 min=1.10"],
@@ -87,6 +108,14 @@
       "env": ["GENOME_FASTA"],
       "path": "recipes/grch38/genome/gencode",
       "url": "https://www.gencodegenes.org/human/"
+    },
+    "grch38/genome/ucsc_no_alt": {
+      "arch": ["noarch"],
+      "deps": ["samtools/1 min=1.10"],
+      "description": "GRCh38 no-ALT analysis set genome FASTA with UCSC sequence names",
+      "env": ["GENOME_FASTA"],
+      "path": "recipes/grch38/genome/ucsc_no_alt",
+      "url": "https://lh3.github.io/2017/11/13/which-human-reference-genome-to-use"
     },
     "grch38/gtf-gencode-template": {
       "arch": ["noarch"],
