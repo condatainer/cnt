@@ -1,0 +1,23 @@
+#!/bin/bash
+#MIN_VERSION: 0.4.0
+#DESC: Combined GENCODE {{human_gencode_version}} GRCh38 and M{{mouse_gencode_version}} GRCm39 annotation GTF for xenografts, with sequence and gene names prefixed GRCh38_ and GRCm39_
+#URL: https://www.gencodegenes.org/
+#TARGET: grch38_grcm39/gtf/gencode/{{human_gencode_version}}-M{{mouse_gencode_version}}
+
+#PH: human_gencode_version sort=down values=50..22
+#PH: mouse_gencode_version sort=down values=39..26
+
+#INPUT: human arch=noarch url=https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_{{human_gencode_version}}/gencode.v{{human_gencode_version}}.primary_assembly.annotation.gtf.gz
+#INPUT: mouse arch=noarch url=https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M{{mouse_gencode_version}}/gencode.vM{{mouse_gencode_version}}.primary_assembly.annotation.gtf.gz
+
+#ENV: ANNOTATION_GTF value={prefix}/gencode.v{{human_gencode_version}}_vM{{mouse_gencode_version}}.primary_assembly.annotation.gtf desc='Combined GENCODE {{human_gencode_version}} GRCh38 and M{{mouse_gencode_version}} GRCm39 annotation GTF, with sequence and gene names prefixed GRCh38_ and GRCm39_'
+
+#AUTOUPDATE: ph.human_gencode_version source=listing query=https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/ regex=release_(\d+)/ min=22
+#AUTOUPDATE: ph.mouse_gencode_version source=listing query=https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/ regex=release_M(\d+)/ min=26
+
+cd "$CNT_BUILD_PREFIX"
+
+# Gene names get the prefix too, since tools such as Seurat label genes by name. Gene IDs are unique without it.
+echo "Merging the annotations with prefixed sequence and gene names" >&2
+pigz -dc -p "${NCPU:-4}" "$CNT_BUILD_INPUT_human" | sed '/^#/! { s/^/GRCh38_/; s/gene_name "/&GRCh38_/ }' > "gencode.v{{human_gencode_version}}_vM{{mouse_gencode_version}}.primary_assembly.annotation.gtf"
+pigz -dc -p "${NCPU:-4}" "$CNT_BUILD_INPUT_mouse" | sed '/^#/d; s/^/GRCm39_/; s/gene_name "/&GRCm39_/' >> "gencode.v{{human_gencode_version}}_vM{{mouse_gencode_version}}.primary_assembly.annotation.gtf"
