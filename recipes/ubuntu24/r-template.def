@@ -1,4 +1,4 @@
-#DESC: R {{version}} on Ubuntu 24.04 (noble)
+#DESC: R {{version}} on Ubuntu 24.04
 #URL: https://hub.docker.com/r/posit/r-base
 #TARGET: ubuntu24/r/{{version}}
 
@@ -18,10 +18,5 @@ if [ -z "\$R_LIBS_USER" ] && mkdir -p /cnt_pkg/R/${version%.*} 2>/dev/null; then
 fi
 EOF
 
-%environment
-    export LC_ALL=C.UTF-8
-    export LANG=C.UTF-8
-    export PS1='CNT \w> '
-
-%runscript
-    exec /usr/bin/R "$@"
+%test
+    R --version
