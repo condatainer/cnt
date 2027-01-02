@@ -1,0 +1,16 @@
+#!/bin/bash
+#DESC: 10x Genomics Cell Ranger 2024-A reference of GRCh38
+#URL: https://www.10xgenomics.com/support/software/cell-ranger/downloads#reference-downloads
+
+#REDISTRIBUTE: no
+
+#INPUT: reference arch=noarch url=https://cf.10xgenomics.com/supp/cell-exp/refdata-gex-GRCh38-2024-A.tar.gz
+
+#ENV: CELLRANGER_REF_DIR value={prefix} desc='Cell Ranger 2024-A reference of GRCh38'
+#ENV: GENOME_FASTA       value={prefix}/fasta/genome.fa desc='Genome FASTA of the Cell Ranger reference'
+#ENV: ANNOTATION_GTF_GZ  value={prefix}/genes/genes.gtf.gz desc='Annotation GTF of the Cell Ranger reference, compressed'
+#ENV: STAR_INDEX_DIR     value={prefix}/star desc='STAR index of the Cell Ranger reference'
+
+echo "Extracting the reference" >&2
+pigz -dc -p "${NCPU:-4}" "$CNT_BUILD_INPUT_reference" |
+    tar -xf - -C "$CNT_BUILD_PREFIX" --strip-components=1 --no-same-owner
