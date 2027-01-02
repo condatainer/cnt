@@ -9,6 +9,15 @@
 Bootstrap: docker
 From: posit/r-base:{{version}}-noble
 
+%post
+    # R packages go into env.img when there is one
+    version={{version}}
+    cat >> "$CNT_BUILD_ACTIVATE_SCRIPT" <<EOF
+if [ -z "\$R_LIBS_USER" ] && mkdir -p /cnt_pkg/R/${version%.*} 2>/dev/null; then
+    export R_LIBS_USER=/cnt_pkg/R/${version%.*}
+fi
+EOF
+
 %environment
     export LC_ALL=C.UTF-8
     export LANG=C.UTF-8
