@@ -1,0 +1,15 @@
+#!/bin/bash
+#DESC: Bowtie 2 index of the GRCh38 no-ALT analysis set with UCSC sequence names
+#URL: https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml
+
+#DEP: bowtie2/2 min=2.3.0
+#DEP: grch38/genome/ucsc_no_alt
+
+#ENV: BOWTIE2_PREFIX value={prefix}/GRCh38_no_alt_analysis_set desc='Bowtie 2 index prefix of the GRCh38 no-ALT analysis set with UCSC sequence names'
+
+#NCPU: 12
+#MEM: 12G
+#TIME: 2:00:00
+
+echo "Building the Bowtie 2 index for $CNT_BUILD_NAME" >&2
+bowtie2-build --threads "$NCPU" "$GENOME_FASTA" "$CNT_BUILD_PREFIX/GRCh38_no_alt_analysis_set"

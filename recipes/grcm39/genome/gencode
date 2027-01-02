@@ -16,3 +16,6 @@ pigz -dc -p "${NCPU:-4}" "$CNT_BUILD_INPUT_genome" > GRCm39.primary_assembly.gen
 
 echo "Indexing with samtools faidx" >&2
 samtools faidx GRCm39.primary_assembly.genome.fa
+
+echo "Writing the sequence dictionary with samtools dict" >&2
+samtools dict -o GRCm39.primary_assembly.genome.dict GRCm39.primary_assembly.genome.fa
