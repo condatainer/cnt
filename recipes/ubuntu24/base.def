@@ -13,8 +13,6 @@ From: ubuntu:24.04
 
     apt-get update
 
-    # e2fsprogs: overlay create/resize for a nested condatainer call
-    # fuse2fs: mounts a writable .img for a nested apptainer call
     # time: resource usage tracing
     # strace, ltrace, lsof, psmisc, binutils, xxd: debug a process, its files and its libraries
     # bc: arithmetic in timing scripts
@@ -22,7 +20,6 @@ From: ubuntu:24.04
         ca-certificates \
         curl wget aria2 rsync git openssh-client jq \
         tar pigz unzip bzip2 lbzip2 xz-utils zstd lz4 p7zip-full file \
-        e2fsprogs fuse2fs \
         bash zsh fish bash-completion tmux tree time \
         htop less nano procps \
         strace ltrace lsof psmisc binutils xxd bc \
