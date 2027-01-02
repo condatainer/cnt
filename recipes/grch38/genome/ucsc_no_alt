@@ -1,0 +1,19 @@
+#!/bin/bash
+#DESC: GRCh38 no-ALT analysis set genome FASTA with UCSC sequence names
+#URL: https://lh3.github.io/2017/11/13/which-human-reference-genome-to-use
+
+#DEP: samtools/1 min=1.10
+#INPUT: genome arch=noarch url=https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/seqs_for_alignment_pipelines.ucsc_ids/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna.gz
+
+#ENV: GENOME_FASTA value={prefix}/GCA_000001405.15_GRCh38_no_alt_analysis_set.fna desc='GRCh38 no-ALT analysis set genome FASTA with UCSC sequence names'
+
+cd "$CNT_BUILD_PREFIX"
+
+echo "Decompressing the genome" >&2
+pigz -dc -p "${NCPU:-4}" "$CNT_BUILD_INPUT_genome" > GCA_000001405.15_GRCh38_no_alt_analysis_set.fna
+
+echo "Indexing with samtools faidx" >&2
+samtools faidx GCA_000001405.15_GRCh38_no_alt_analysis_set.fna
+
+echo "Writing the sequence dictionary with samtools dict" >&2
+samtools dict -o GCA_000001405.15_GRCh38_no_alt_analysis_set.dict GCA_000001405.15_GRCh38_no_alt_analysis_set.fna

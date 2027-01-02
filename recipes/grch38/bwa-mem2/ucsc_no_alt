@@ -1,0 +1,15 @@
+#!/bin/bash
+#DESC: BWA-MEM2 index of the GRCh38 no-ALT analysis set with UCSC sequence names
+#URL: https://github.com/bwa-mem2/bwa-mem2
+
+#DEP: bwa-mem2/2 min=2.1
+#DEP: grch38/genome/ucsc_no_alt
+
+#ENV: BWA_MEM2_PREFIX value={prefix}/GRCh38_no_alt_analysis_set desc='BWA-MEM2 index prefix of the GRCh38 no-ALT analysis set with UCSC sequence names'
+
+#NCPU: 1
+#MEM: 90G
+#TIME: 4:00:00
+
+echo "Building the BWA-MEM2 index for $CNT_BUILD_NAME" >&2
+bwa-mem2 index -p "$CNT_BUILD_PREFIX/GRCh38_no_alt_analysis_set" "$GENOME_FASTA"
